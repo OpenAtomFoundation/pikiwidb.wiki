@@ -65,7 +65,7 @@ log_path: 存放日志的目录
 log_level：日志打印的级别，分为0，1，2三个级别，分别对应DEBUG，INFO和WARNING，推荐配置为1；ERROR为slowlog日志保留了，不算在内；
 db_path：数据库的目录
 write_buffer_size: 底层存储引擎rocksdb的的memtable的大小限制
-time_out：客户端（包括从节点客户端）与服务端的自动失效时间。在time_out时间内如果没有交互，则该客户端会被服务端摘除
+timeout：客户端（包括从节点客户端）与服务端的自动失效时间。在time_out时间内如果没有交互，则该客户端会被服务端摘除
 requirepass：管理员客户端，主从节点通信的密码
 userpass：普通客户端的密码
 userblacklist: 需要管理员权限才能执行的命令，如shutdown,flushall, slaveof等
