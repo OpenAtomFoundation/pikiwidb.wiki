@@ -113,7 +113,7 @@ OK
 2）“readonly off”  
 3）“readonly 1”   
 4）“readonly 0”
-其中1）和3）等奖，2）和4）等价
+其中1）和3）等价，2）和4）等价
 
 ~~~
 xxx.qihoo.net:8221> set a b
