@@ -1,0 +1,40 @@
+#pika更新日志
+
+-
+#pika 2.1：
+
+##Bug修复：
+
+1. monitor修复二进制的显示（转为16进制） 
+2. zcard命令无法在从库执行的bug（检查其它接口是否存在相同问题）、select变成写入命令的bug
+3. 修复由于后台执行info keyspace 1 而导致pika无法正常shutdown的问题
+
+##优化：
+
+1. 内部info信息继续修正，config get/set修正，目前与redis共有部分保持一致
+2. 新版备份功能（秒级备份），大幅度提高备份及全同步的速度
+3. slave在尝试同步失败后，出连接失败重试之外，其他从主返回的错误都进入down状态，不再重试； 
+4. log信息显示优化，目前包含INFO、ERROR等级，推荐使用INFO
+5. 端口占用间隔由100改成1000 
+6. 启动后如果发现open files配置太小，会尝试修改为maxclients+5000的大小并打出日志，修改失败则报错退出
+7. 自动获取default网卡ip，不写死eth0;
+8. 新增info keyspace off命令来支持手动停止后台keyspace扫描
+9. binlog文件（write2file）增加时间戳信息，提供新旧binlog的转换工具
+10. binlog文件（write2file）的配套解析、导入、导出、紧急修复工具 
+
+
+##注意事项：
+
+由于pika 2.1叫之前版本在配置文件和binlog格式上存在着不兼容，如果继续使用老的版本会导致pika 2.1无法正常使用，在使用前需要做如下准备：
+
+###配置文件：
+
+使用2.1的配置文件去覆盖老版本的配置文件
+
+
+###Binlog：
+
+1. 编译tools/binlog_tools
+2. 使用编译生成的`binlog_parse`来完成新旧Binlog的转换，具体用法：`./binlog_parser -c old2new -i old_binlog_path -o new_binlog_path -f 0,1,2,3`, -f 后跟需要转换的write2file文件编号，一般情况下仅需要转换后几个最大的write2file文件即可，转换成功后，将`new_binlog_path`下的新版binlog和manifest文件拷回覆盖`old_binlog_path`目录即可正常启动
+
+-
