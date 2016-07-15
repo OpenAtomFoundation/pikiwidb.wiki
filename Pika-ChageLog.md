@@ -40,7 +40,9 @@
 2. 使用编译生成的`binlog_parse`来完成新旧Binlog的转换，具体用法：`./binlog_parser -c old2new -i old_binlog_path/write2file0,write2file1,write2file3... -o new_binlog_path , -i 旧路径后跟需要转换的write2file文件名，一般情况下仅需要转换后几个最大的write2file文件即可，转换成功后，将`new_binlog_path`下的新版binlog和manifest文件拷回覆盖`old_binlog_path`目录即可正常启动
 
 ###Binlog回放工具：
+
 2.1.0版本之后的binlog带有时间戳，可以根据指定时间戳根据binlog恢复对应时间段内的数据到某个pika实例。
+
 1. 工具目录：pika/tools/binlog_tools/binlog_sender
 
 2. 使用参数：
