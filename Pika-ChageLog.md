@@ -37,6 +37,6 @@
 ###Binlog：
 
 1. 编译tools/binlog_tools
-2. 使用编译生成的`binlog_parse`来完成新旧Binlog的转换，具体用法：`./binlog_parser -c old2new -i old_binlog_path -o new_binlog_path -f 0,1,2,3`, -f 后跟需要转换的write2file文件编号，一般情况下仅需要转换后几个最大的write2file文件即可，转换成功后，将`new_binlog_path`下的新版binlog和manifest文件拷回覆盖`old_binlog_path`目录即可正常启动
+2. 使用编译生成的`binlog_parse`来完成新旧Binlog的转换，具体用法：`./binlog_parser -c old2new -i old_binlog_path/write2file0,write2file1,write2file3... -o new_binlog_path , -i 旧路径后跟需要转换的write2file文件名，一般情况下仅需要转换后几个最大的write2file文件即可，转换成功后，将`new_binlog_path`下的新版binlog和manifest文件拷回覆盖`old_binlog_path`目录即可正常启动
 
 -
