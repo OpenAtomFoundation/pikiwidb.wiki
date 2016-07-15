@@ -8,10 +8,11 @@
 1. monitor修复二进制的显示（转为16进制） 
 2. zcard命令无法在从库执行的bug（检查其它接口是否存在相同问题）、select变成写入命令的bug
 3. 修复由于后台执行info keyspace 1 而导致pika无法正常shutdown的问题
+4. 修复zrange系列范围问题
 
 ##优化：
 
-1. 内部info信息继续修正，config get/set修正，目前与redis共有部分保持一致
+1. 内部info信息继续修正，config get/set修正，目前与redis共有部分保持一致，并且新增了用来查看引擎内存占用(近似值)的db_memtable_usage和db_tablereader_usage信息，分别对应引擎的memtable大小和indexblock缓存大小，__注意还有一个used_memory，该信息主要是配合公司dba同事进行redis监控的兼容，具体值是db_size对应的字节数，并无实际意义__
 2. 新版备份功能（秒级备份），大幅度提高备份及全同步的速度
 3. slave在尝试同步失败后，出连接失败重试之外，其他从主返回的错误都进入down状态，不再重试； 
 4. log信息显示优化，目前包含INFO、ERROR等级，推荐使用INFO
@@ -20,7 +21,8 @@
 7. 自动获取default网卡ip，不写死eth0;
 8. 新增info keyspace off命令来支持手动停止后台keyspace扫描
 9. binlog文件（write2file）增加时间戳信息，提供新旧binlog的转换工具
-10. binlog文件（write2file）的配套解析、导入、导出、紧急修复工具 
+10. binlog文件（write2file）的配套解析、导入、导出、紧急修复工具
+11. 新增max-cache-files配置项，用来配置引擎缓存的tablecache的数量，默认是5000，可以通过调小来是pika内存占用变小，不过会影响性能__（慎用）__ 
 
 
 ##注意事项：
