@@ -42,7 +42,9 @@
 ###Binlog回放工具：
 2.1.0版本之后的binlog带有时间戳，可以根据指定时间戳根据binlog恢复对应时间段内的数据到某个pika实例。
 1. 工具目录：pika/tools/binlog_tools/binlog_sender
-2. 使用参数： 
+
+2. 使用参数：
+ 
 - -h -- 显示帮助
 - -t -- l 显示日志类型，old 或new
 - -i -- pika实例的ip
