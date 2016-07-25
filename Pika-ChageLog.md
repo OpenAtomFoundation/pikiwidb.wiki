@@ -9,6 +9,7 @@
 2. zcard命令无法在从库执行的bug（检查其它接口是否存在相同问题）、select变成写入命令的bug
 3. 修复由于后台执行info keyspace 1 而导致pika无法正常shutdown的问题
 4. 修复zrange系列范围问题
+5. 修复scan无法对多数据结构使用match的问题
 
 ##优化：
 
@@ -47,7 +48,8 @@ pika 2.1 binlog带有时间戳，因此可以根据指定时间戳根据binlog�
 
 2.  使用参数：
  
-    *  -h  显示帮助
+    * -h  显示帮助
+    * -a  口令
     * -t  日志类型，old 或new
     * -i  pika实例的ip
     * -p  pika实例的port
