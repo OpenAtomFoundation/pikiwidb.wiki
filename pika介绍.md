@@ -17,5 +17,14 @@ pika适合的场景是什么？
 从以上的对比可以看出, 如果你的业务场景的数据比较大，Redis 很难支撑， 比如大于50G，或者你的数据很重要，不允许断电丢失，那么使用Pika 就可以解决你的问题。
 而在实际使用中，pika的性能大约是Redis的60%-80%（string的性能接近redis）。
  
-#从redis如何迁移到pika？
-我们提供了从redis和ssdb迁移到pika的工具，欢迎试用
+# 从redis迁移到pika需要经过几个步骤？
+开发需要做的：
+    开发不需要做任何事，不用改代码、不用替换driver（pika使用原生redis的driver），什么都不用动，看dba干活就好
+dba需要做的：
+    1.dba迁移redis数据到pika
+    2.dba将redis的数据实时同步到pika，确保redis与pika的数据始终一致
+    3.dba切换lvs后端ip，由pika替换redis
+迁移过程中需要停业务/业务会受到影响吗：
+    然而并不会
+迁移是无缝且温和的吗：
+    那当然
