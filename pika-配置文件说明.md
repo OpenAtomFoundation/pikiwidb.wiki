@@ -1,3 +1,4 @@
+```
 # Pika 端口
 port : 9001
  
@@ -63,3 +64,4 @@ binlog_file_size : 104857600
  
 # 压缩方式[snappy | none]默认为snappy，一旦启动不可修改
 compression : snappy
+```
