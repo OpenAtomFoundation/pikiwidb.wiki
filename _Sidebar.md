@@ -5,7 +5,7 @@
 - 使用与运维
     - [安装使用](https://github.com/Qihoo360/pika/wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
     - [支持的语言和客户端]()
-    - [当前支持的Redis接口]()
+    - [当前支持的Redis接口以及兼容情况](https://github.com/Qihoo360/pika/wiki/pika-%E6%94%AF%E6%8C%81%E7%9A%84redis%E6%8E%A5%E5%8F%A3%E5%8F%8A%E5%85%BC%E5%AE%B9%E6%83%85%E5%86%B5)
     - [配置文件说明]()
     - [数据目录说明]()
     - [info信息说明]()
