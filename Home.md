@@ -1,6 +1,6 @@
 ## 概况
 - [pika介绍]()
-- [QFA](https://github.com/Qihoo360/pika/wiki/FAQ)
+- [FAQ](https://github.com/Qihoo360/pika/wiki/FAQ)
 
 ## 使用与运维
 - [安装使用]()
