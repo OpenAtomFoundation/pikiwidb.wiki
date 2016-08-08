@@ -10,7 +10,7 @@
     - [数据目录说明]()
     - [info信息说明]()
     - [部分管理指令说明](https://github.com/Qihoo360/pika/wiki/pika%E7%9A%84%E4%B8%80%E4%BA%9B%E7%AE%A1%E7%90%86%E5%91%BD%E4%BB%A4%E6%96%B9%E5%BC%8F%E8%AF%B4%E6%98%8E)
-    - [差异化管理命令]()
+    - [差异化管理命令](https://github.com/Qihoo360/pika/wiki/pika-%E5%B7%AE%E5%BC%82%E5%8C%96%E7%AE%A1%E7%90%86%E5%91%BD%E4%BB%A4)
 
 - 设计与实现
     - [整体架构]()
