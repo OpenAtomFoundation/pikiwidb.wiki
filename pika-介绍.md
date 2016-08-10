@@ -55,7 +55,7 @@ k-v(key数量很少)|50000/s||50000/s
 set结构(100万元素range)| 
 set结构(1000万元素range)|
 
-## 从redis迁移到pika需要经过几个步骤？
+## 如何从redis迁移到pika
 ### 开发需要做的
 开发不需要做任何事，不用改代码、不用替换driver（pika使用原生redis的driver），什么都不用动，看dba干活就好
 ### dba需要做的
