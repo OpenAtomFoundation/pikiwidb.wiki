@@ -23,9 +23,15 @@ write_buffer_size : 268435456
 # Pika 的连接超时时间，就是连接sleep多久了就把它断开
 timeout : 30
  
-# 密码咯
+# 密码管理员密码,默认为空
 requirepass : password
+
+# 用户密码,默认为空
+userpass : userpass
  
+# 指令黑名单,普通用户将不能使用黑名单中的指令。指令之间使用“,”隔开。默认为空
+userblacklist : FLUSHALL,SHUTDOWN
+
 # Pika的dump文件名称前缀
 dump_prefix : pika9001-
  
@@ -38,7 +44,7 @@ dump_path : /data1/pika9001/dump/
 # pidfile Path pid文件目录
 pidfile : /data1/pika9001/pid/9001.pid
  
-# Max Connection 这个我就不翻译了
+# Max Connection 
 maxconnection : 10000
  
 # rocks-db的sst文件体积，sst文件是层级的，文件越小，速度越快，合并代价越低，但文件数量就会超多，而文件越大，速度相对变慢，合并代价大，但文件数量会很少，默认是 20M
@@ -61,7 +67,28 @@ slowlog_log_slower_than : 10000
  
 # write2file文件体积，默认为100MB，一旦启动不可修改
 binlog_file_size : 104857600
+
+# slave是否是只读状态(yes/no, 1/0)
+# slave-read-only : 0
+
+# pika db同步路径
+db-sync-path : ./dbsync/
+
+# db sync speed(MB) max is set to 125MB, min is set to 0, and if below 0 or above 125, the value will be adjust to 125
+db-sync-speed : -1
+
+# 指定网卡
+# network-interface : eth1
  
 # 压缩方式[snappy | none]默认为snappy，一旦启动不可修改
 compression : snappy
+
+# 指定后台flush线程数量，默认为1，范围为[1, 4]
+max-background-flushes : 1
+
+# 指定后台压缩线程数量，默认为1，范围为[1, 4]
+max-background-compactions : 1
+
+# max-cache-files default is 5000
+max-cache-files : 5000
 ```
