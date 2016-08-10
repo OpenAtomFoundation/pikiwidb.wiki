@@ -16,11 +16,11 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |接口|decr|decrby|getrange|getset|incr|incrby|incrbyfloat|mget|mset|msetnx|
 |状态|o|o|o|o|o|o|o|o|o|o|
 |接口|setex|setnx|setrange|strlen|pexpire|pexpireat|pttl|rename|renamenx|bitcount|
-|状态|o|o|o|o|!|!|o|x|x|x|
+|状态|o|o|o|o|!|!|o|x|x|!|
 |接口|bitop|getbit|psetex|setbit|dump|keys|migrate|move|object|randomkey|
-|状态|x|x|x|x|x|o|x|x|x|x|
-|接口|scan|restore|sort|type|
-|状态|!|x|x|!|
+|状态|!|!|x|!|x|o|x|x|x|x|
+|接口|scan|restore|sort|type|bitpos
+|状态|!|x|x|!|!
 **备注:**  
 *pexpire：*无法精确到毫秒，底层会自动截断按秒级别进行处理;  
 *pexpireat：*无法精确到毫秒，底层会自动截断按秒级别进行处理;  
