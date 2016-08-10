@@ -1,10 +1,10 @@
 
 - 概况
-    - [pika介绍](wiki/pika-%E4%BB%8B%E7%BB%8D)
-    - [FAQ](wiki/FAQ)
+    - [pika介绍](pika-%E4%BB%8B%E7%BB%8D)
+    - [FAQ](FAQ)
 
 - 使用与运维
-    - [安装使用](wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
+    - [安装使用](%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
     - [支持的语言和客户端](wiki/%E6%94%AF%E6%8C%81%E7%9A%84%E8%AF%AD%E8%A8%80%E5%92%8C%E5%AE%A2%E6%88%B7%E7%AB%AF)
     - [当前支持的Redis接口以及兼容情况](wiki/pika-%E6%94%AF%E6%8C%81%E7%9A%84redis%E6%8E%A5%E5%8F%A3%E5%8F%8A%E5%85%BC%E5%AE%B9%E6%83%85%E5%86%B5)
     - [配置文件说明](wiki/pika-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E8%AF%B4%E6%98%8E)
