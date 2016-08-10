@@ -1,7 +1,7 @@
 
 ## Pika Binlog结构
 Pika的主从同步是使用Binlog来完成的，一主多从的结构master节点也可以给多个slave复用一个Binlog，只不过不同的slave在binglog中有自己的偏移量而已，master执行完一条写命令就将命令追加到Binlog中，ReplicaSender将这条命令从Binlog中读出来发送给slave，slave的ReplicaReceiver收到该命令，执行，并追加到自己的Binlog中，由于主从偏移量一样，所以一旦发生网络或节点故障需要重连主从时，slave仅需要将自己当前的Binlog偏移量发送给master，master找到后从该偏移量开始同步后续命令，理论上将命令不做处理一条一条追加到文件中，如果这样的记录格式容错很差，如果读文件中写错一个字节则导致整个文件不可用，所以pika采用了类似leveldb log的格式来进行存储，具体如下：
-![image](http://wiki.dba.api.hulk.corp.qihoo.net:8360/download/attachments/1966096/Pika%20Binlog%E6%A0%BC%E5%BC%8F%C2%9E%C2%84.png?version=1&modificationDate=1450770859000&api=v2)
+![image](http://ww2.sinaimg.cn/large/c2cd4307gw1f6m74717b3j20rm0gjwgw.jpg)
 
 
 在了解了Binlog格式之后，首先给出一个解释pika的主从同步的对象
