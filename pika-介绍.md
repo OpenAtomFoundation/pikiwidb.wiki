@@ -58,11 +58,12 @@ set结构(1000万元素range)|
 
  
 ## 从redis迁移到pika需要经过几个步骤？
-开发需要做的：开发不需要做任何事，不用改代码、不用替换driver（pika使用原生redis的driver），什么都不用动，看dba干活就好
-dba需要做的：
+开发需要做的:开发不需要做任何事，不用改代码、不用替换driver（pika使用原生redis的driver），什么都不用动，看dba干活就好
+
+dba需要做的:
 1. dba迁移redis数据到pika
-2. dba将redis的数据实时同步到pika，确保redis与pika的数据始终一致
-3. dba切换lvs后端ip，由pika替换redis
+1. dba将redis的数据实时同步到pika，确保redis与pika的数据始终一致
+1. dba切换lvs后端ip，由pika替换redis
 
  
  
