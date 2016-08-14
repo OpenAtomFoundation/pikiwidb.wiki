@@ -1,5 +1,6 @@
 #### config [get | set]
 在服务器配置中，当前支持少数参数的get、set，不支持rewrite，支持的参数如下：
+
 -|GET| SET
 ---|---|---
 timeout                |o|o 
