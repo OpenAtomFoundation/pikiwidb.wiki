@@ -2,9 +2,7 @@
 pika_to_redis
 
 ## 位置：
-pika bin目录下
-
-nemo/tools/migrator/pika_to_redis
+pika/third/nemo/tools/migrator/pika_to_redis
 
 ## 目的：
 离线迁移pika数据到redis
@@ -14,6 +12,8 @@ Pika兼容Redis协议，所以任何使用于Redis的迁移工具同样也适用
 - 迁移过程中，不断读取aof新增内容
 - 错误输出
 - 线程并行方式代替串行方式，提高迁移效率
+
+
 
 ## 实现：
 ### migrator线程
@@ -35,3 +35,6 @@ Usage: ./pika_to_redis db_path <ip> <port> <num_sender>
 $ ./pika_to_redis ~/db 127.0.0.1 6379 20
 
 ```
+
+## 地址：
+https://github.com/Qihoo360/nemo/tree/pika_to_redis/tools/migator
