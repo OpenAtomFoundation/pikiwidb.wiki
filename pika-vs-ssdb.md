@@ -17,8 +17,8 @@ set和get
 使用ssdb和pika默认配置(pika配16个worker)，客户机执行 ./redis-benchmark -h ... -p ... -n 1000000000 -t set,get -r 10000000000 -c 120 -d 200，通过set和get接口分别对ssdb和pika进行10亿次写入+10亿次读取
 
 ## 结果图表
-<img src="http://i.imgur.com/WKPzjxF.png" height = "400" width = "480" alt="1">
-<img src="http://i.imgur.com/SGlZUCn.png" height = "400" width = "480" alt="10">
+<img src="http://imgur.com/rGMZmpD.png" height = "400" width = "480" alt="1">
+<img src="http://imgur.com/gnwMDof.png" height = "400" width = "480" alt="10">
 
 ## 详细测试结果（10亿）
 
