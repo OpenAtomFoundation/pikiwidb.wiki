@@ -16,7 +16,11 @@ set和get
 
 使用ssdb和pika默认配置(pika配16个worker)，客户机执行 ./redis-benchmark -h ... -p ... -n 1000000000 -t set,get -r 10000000000 -c 120 -d 200，通过set和get接口分别对ssdb和pika进行10亿次写入+10亿次读取
 
-## 测试结果
+## 结果图表
+<img src="http://i.imgur.com/WKPzjxF.png" height = "400" width = "480" alt="1">
+<img src="http://i.imgur.com/SGlZUCn.png" height = "400" width = "480" alt="10">
+
+## 详细测试结果（10亿）
 
 ### Set：
 
@@ -90,7 +94,6 @@ set和get
 		
 		110338.10 requests per second
 		
-
 ## 测试结论
 
 由于pika的设计支持多线程的读写（ssdb仅支持1个线程写，多个线程读），在本测试环境中，pika写性能是ssdb的2.1倍（qps：84098 vs 39842），读性能是ssdb的1.4倍（qps：110338 vs 78465）
