@@ -1,6 +1,19 @@
 #pika更新日志
 
 -
+#pika 2.1.2
+
+##优化：
+1. 新增指定网卡配置项network-interface，解决2.1.1在绑定网卡后导致客户端使用127.0.0.1无法连接pika的问题，默认为不绑定任何网卡
+2. 新增slaveof配置项，可以将主从配置写在配置文件中，pika启动后自动建立主从关系，默认为空
+3. 修改info中use_memory计算方式，改为rocksdb memtable+tablecache的大小
+4. 修改部分info信息，原db_size、log_size、use_memory改为以字节为单位，并新增db_size_human、log_size_human、use_memory_human为对应以M为单位的显示
+
+##注意事项
+
+仅支持从2.1.0及2.1.1平滑升级到2.1.2，如果从更早版本升级，请看2.1.0的注意事项
+
+-
 #pika 2.1.1:
 
 ##Bug修复：
