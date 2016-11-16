@@ -1,5 +1,36 @@
 ### c++ coding style
 
+
+
+### header file
+
+#### Name and order of includes
+
+顺序是
+
+ Related header, C library, C++ library,  other libraries'.h`, your project's `.h`.
+
+不要使用 . 以及 ..  这样的符号
+
+比如一个项目的include 头文件应该是这样
+
+```c++
+#include "foo/server/fooserver.h"
+
+#include <sys/types.h>
+#include <unistd.h>
+
+#include <hash_map>
+#include <vector>
+
+#include "base/basictypes.h"
+#include "base/commandlineflags.h"
+#include "foo/server/bar.h"
+
+```
+
+
+
 ### class
 
 #### Doing work in constructors
@@ -37,7 +68,29 @@ constructor 不能调用虚函数, 因为在构造的时候, 这个对象还没�
 
 还有就是如果变量需要传进来NULL的时候, 可能会用const T*
 
+#### function overloading
 
+尽可能的不要使用 function overloading, 因为function overloading 增加了c++ 的复杂性. 特别是当继承的时候, 子类只实现了父类的某一个function 的时候, 这样代码的复杂度就更麻烦了. 因为不知道重载的是哪一个函数, 因此
+
+尽可能的不要使用function overloading, 当遇到函数需要不用的变量类型的时候, 可以写成这种AppendString(), AppendInt() 这种
+
+#### default value
+
+允许在非non-virtual 函数里面使用 default value
+
+### scoping
+
+#### Nonmember, static member, global function
+
+如果有一个函数和一个类的对象里面的内容并不相关
+
+那么这个时候有两个选择, 可以定义成class static member function, nonmember function. 那么这个时候如何选择?
+
+如果这个函数和这个对象强相关, 比如是建立一个这个对象, 或者操作这个类的静态成员函数的时候, 将这个函数声明成class static member function 
+
+否则将这个函数声明成nonmember function, 然后用namespace 隔离开来
+
+如果有一个函数只在某一个.cc 文件里面使用, 那么可以将这个函数放在unnamed namespace 或者用static 声明 static int foo() 这种
 
 
 
@@ -109,8 +162,6 @@ Friend class 只是让某一个类可以访问这个类, 还是比让所有的�
 #### Integer type
 
 用<stdint.h> 里面定义的int32\_t, int64\_t 等等, 而不适用short, long, long long 这种类型, 因为short, long 等是根据编译器和平台是不一样的
-
-在使用uint 类型的时候, 要知道比如 uint32_t-- 是减不到0的. 会直接减到最大值, 因此除非很明确知道这个值不会有小于0 的操作, 否则用int类型
 
 #### 0 and nullptr/NULL
 
