@@ -1,6 +1,23 @@
 #pika更新日志
 
 -
+#pika 2.1.3
+
+##Bug修复：
+1. 修复nemo中spop出现的可能卡死或崩溃的错误
+2. 修复pika在收到错误redis协议（如结尾多一个\r\n)时崩溃的错误
+3. 修复由于重复close而导致的极少情况下出现问题的错误
+4. 修复master端在binlogsender连接失败后没有delete相应对象的错误
+5. 修复nemo中sunionstore、sinterstore中对于multi key需要顺序加锁的问题
+
+##优化：
+1. 调整底层pink结构
+2. 将trysync的读写超时设置为30s，避免重复发送请求导致master恢复already exist的错误
+3. 定时检查rsync服务是否正确关闭，修复由于某些异常问题导致rsync服务在该关闭的情况下依旧打开的错误
+
+##注意事项
+
+-
 #pika 2.1.2
 
 ##优化：
