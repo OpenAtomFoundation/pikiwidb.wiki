@@ -45,15 +45,13 @@ Pika 的单线程的性能肯定不如 Redis，Pika 是多线程的结构，因�
 
 
 ## pika 部分场景性能概况
+###pika vs ssdb ([Detail](https://github.com/Qihoo360/pika/wiki/pika-vs-ssdb))
 
-场景描述| 写入性能 | 读取性能 | 同步极限
----|--- | --- | ---
-k-v(key数量多且分散) |110000/s | |110000/s
-k-v(key数量很少)|50000/s||50000/s
-多数据结构(key数量多且分散)| 50000/s||
-多数据结构(key数量很少)| 20000/s||18000/s
-set结构(100万元素range)| 
-set结构(1000万元素range)|
+<img src="http://imgur.com/rGMZmpD.png" height = "400" width = "480" alt="1">
+<img src="http://imgur.com/gnwMDof.png" height = "400" width = "480" alt="10">
+
+##pika vs redis
+<img src="http://imgur.com/k99VyFN.png" height = "400" width = "600" alt="2">
 
 ## 如何从redis迁移到pika
 ### 开发需要做的
