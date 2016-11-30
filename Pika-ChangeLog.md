@@ -9,7 +9,7 @@
 
 ##优化：
 
-1. 基于rocksdb 4.9更新Nemo引擎，支持多线程compact，后期会基于rocksdb新特新给Nemo和pika增加更多引擎方便的功能支持
+1. 基于rocksdb 4.9更新Nemo引擎，支持多线程compact，后期会基于rocksdb新特新给Nemo和pika增加更多引擎方面的功能支持
 2. 新增dbsize命令
 3. 调整glog逻辑，INFO、WARNING、ERROR、FATAL互不重叠，减小日志冗余
 4. 设置引擎max_manifest_file_size配置为64M，防止由于服务时间很长加之compact过于频繁而导致引擎MANIFEST文件过大
