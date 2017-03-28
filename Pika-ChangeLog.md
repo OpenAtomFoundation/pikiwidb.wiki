@@ -18,6 +18,7 @@
 6. 支持Geo
 7. 支持Hyperloglog
 6. 解耦rocksdb，重新实现nemo依赖的引擎特性，支持后续快速跟进官方版本，2.2.0使用rocksdb v5.0.1
+7. 支持多线程compact
 
 ## 注意事项
 
