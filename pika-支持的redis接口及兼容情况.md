@@ -78,7 +78,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 ## HyperLogLog
 
 |接口|pfadd|pfcount|pfmerge|
-|:-:|:-:|:-:|
+|:-:|:-:|:-:|:-:|
 |状态|o|o|o|
 
 **备注：**
@@ -88,7 +88,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 ## Geo
 
 |接口|geoadd|geodist|geohash|geopos|georadius|georadiusbymember|
-|:-:|:-:|:-:|:-:|:-:|:-:|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|
 
 **备注：**
