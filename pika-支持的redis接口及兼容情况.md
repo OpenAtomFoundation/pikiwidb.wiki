@@ -75,6 +75,26 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * zscore：目前支持的数据范围是[-10^13, 10^13]。精度支持10e-5(小数点后5位)，小于Redis的数据范围；
 
+## HyperLogLog
+|接口|pfadd|pfcount|pfmerge|
+|:-:|:-:|:-:|
+|状态|o|o|o|
+
+**备注：**
+
+* 50w以内误差均小于1%, 100w以内误差小于3%, 但付出了时间代价.
+
+## Geo
+|接口|geoadd|geodist|geohash|geopos|georadius|georadiusbymember|
+|:-:|:-:|:-:|:-:|:-:|:-:|
+|状态|o|o|o|o|o|o|
+
+**备注：**
+
+* GEO实现依赖`zset`数据结构, 所以HASH位数只有13位, 较Redis精度有所差距.
+* `georadius`和`georadiusbymember`默认输出是无序的.
+
+
 ## 管理命令（这里仅列出pika兼容的）
 
 |接口|info|config|client|ping|bgsave|	shutdown|select|
