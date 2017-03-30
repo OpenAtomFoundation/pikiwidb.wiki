@@ -11,7 +11,7 @@
 ## 优化：
 
 1. 支持对过期及已删除meta key的compact回收
-2. 提高range从操作的性能高
+2. 提高range操作的性能
 3. 提高写入性能（set接口提高30%）
 4. select命令限制dbnum上限（16）
 5. 支持接入codis
