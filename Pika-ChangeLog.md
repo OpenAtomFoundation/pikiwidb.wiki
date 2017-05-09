@@ -6,7 +6,7 @@
 1. 修复BinlogSender使用阻塞write，在slave卡死（如盘坏）的情况下，连带卡死master的问题
 2. 修复bit接口中正确性的问题
 3. 修复执行monitor造成内存泄漏的问题
-4. 修复在bind是可能崩溃的问题
+4. 修复在bind时可能崩溃的问题
 5. 修复在主从级联：A<-B<-C时，C执行slaveof no one后B主从状态没有更新的问题
 6. 修复当正在执行后台compaction任务时，pika不能正常退出的问题
 
