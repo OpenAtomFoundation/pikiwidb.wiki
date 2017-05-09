@@ -17,6 +17,7 @@
 3. rocksdb自身LOG按512M大小进行切分
 4. 慢日志记录更多信息（命令，key，value等），单条最长1K
 5. 精简部分日志
+6. 重写ssdb_to_pika工具，可以更快速的将ssdb数据迁移至pika
 
 ## 推荐
 
