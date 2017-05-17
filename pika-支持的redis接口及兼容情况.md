@@ -35,6 +35,8 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * type：另外由于pika允许重名五次，所以type有优先输出顺序，依次为：string -> hash -> list -> zset -> set，如果这个key在string中存在，那么只输出sting，如果不存在，那么则输出hash的，依次类推。
 
+* bit操作：与redis不同，pika的bit操作范围为2^18 
+
 ## hash
 
 |接口|hdel|hexists|hget|hgetall|hincrby|hincrbyfloat|hkeys|hlen|hmget|hmset|
