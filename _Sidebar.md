@@ -3,6 +3,7 @@
     - [pika介绍](pika-%E4%BB%8B%E7%BB%8D)
     - [FAQ](FAQ)
     - [更新日志](https://github.com/Qihoo360/pika/wiki/Pika-ChangeLog)
+    - [外部文档](https://github.com/Qihoo360/pika/wiki/ArticlesFromUsers)
 
 - 使用与运维
     - [安装使用](%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
