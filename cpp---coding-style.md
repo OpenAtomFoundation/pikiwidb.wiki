@@ -178,4 +178,6 @@ Use 0 for integers, 0.0 for reals, nullptr (or NULL) for pointers, and '\0' for 
 // TODO(kl@gmail.com): Use a "*" here for concatenation operator.
 
 
+### 总结
 
+最后可以用 cpplint.py 跑一下, 尽可能把错误是4, 以及4以上的给排除掉
