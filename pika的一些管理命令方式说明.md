@@ -7,7 +7,7 @@ OK
 xxx.qihoo.net:8221>
 ~~~
 
-##bgsave
+## bgsave
 执行方式和redis一样。但是异步dump完后，数据库保存在dump_path目录下，dump出来的数据库包含dump_prefix和dump时间等信息；
 
 ~~~
@@ -25,7 +25,7 @@ drwxr-xr-x 1 root root 42 4月  22 13:47 pika8221-20160422
 
 
 
-##info keyspace
+## info keyspace
 执行方式是“info keyspace 1”，“info keyspace 0”和”info keyspace“， “info keyspace”和“info keyspace 0”等价；  
 info keyspace 1： 异步开始一次keyspace的扫描，并返回已完成的上一次keyspace扫描的结果  
 info keyspace 0: 返回已完成的上一次keyspace扫描的结果  
@@ -49,7 +49,7 @@ zset keys:0
 set keys:0
 ~~~
  
-##config get/set *
+## config get/set *
 config get和config set的用法和redis是一样的，但是选项可能会有所不同，所以配了两个命令  
 1) config get *  
 2) config set *
@@ -99,7 +99,7 @@ xxx.qihoo.net:8221> config set *
 13) "db_sync_speed"
 bada06.add.zwt.qihoo.net:8221>
 ~~~
-##compact
+## compact
 因为pika底层存储引擎是基于rocksdb改造来的，会存在读写和空间放大的问题，除了rocksdb的自动compaction，pika也设置了一个手动compaction的命令，以强制compact整个kespace内的内容
 
 ~~~
@@ -107,7 +107,7 @@ xxx.qihoo.net:8221> compact
 OK
 ~~~
 一般keyspace比较大时，执行完compact命令后，占用空间会显著减小，但是耗时比较长，对读写性能也有影响，所以建议在流量不大的情况下执行
-##readonly
+## readonly
 该命令用户设置服务器的写权限；执行方式为：
 1）“readonly on”  
 2）“readonly off”  
