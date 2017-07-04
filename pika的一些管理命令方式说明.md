@@ -1,4 +1,4 @@
-##client kill all
+## client kill all
 删除全部的客户端
 
 ~~~
