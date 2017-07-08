@@ -13,9 +13,9 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 ## string
 
-|接口|set|get|del|scan|exists|expire|expireat|persist|ttl|append|
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|o|o|o|o|o|o|o|o|o|o|
+|接口|set|get|del|exists|expire|expireat|persist|ttl|append|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|状态|o|o|o|o|o|o|o|o|o|
 |接口|decr|decrby|getrange|getset|incr|incrby|incrbyfloat|mget|mset|msetnx|
 |状态|o|o|o|o|o|o|o|o|o|o|
 |接口|setex|setnx|setrange|strlen|pexpire|pexpireat|pttl|rename|renamenx|bitcount|
@@ -31,7 +31,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * pexpireat：无法精确到毫秒，底层会自动截断按秒级别进行处理;  
 
-* scan：会顺序迭代当前db的快照，并且scan在scan一个大值时，只会返回最后一个元素，不同于redis，另外由于pika允许重名五次，所以scan有优先输出顺序，依次为：string -> hash -> list -> zset -> set;  
+* scan：会顺序迭代当前db的快照，由于pika允许重名五次，所以scan有优先输出顺序，依次为：string -> hash -> list -> zset -> set;  
 
 * type：另外由于pika允许重名五次，所以type有优先输出顺序，依次为：string -> hash -> list -> zset -> set，如果这个key在string中存在，那么只输出sting，如果不存在，那么则输出hash的，依次类推。
 
