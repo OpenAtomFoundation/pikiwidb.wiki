@@ -8,7 +8,7 @@ pika/third/nemo/tools/migrator/pika_to_redis
 离线迁移pika数据到redis
 
 ## 背景：
-Pika兼容Redis协议，所以任何使用于Redis的迁移工具同样也适用于Pika，Redis-cli本身提供了一个pipe参数来完成Redis到Redi
+Pika兼容Redis协议，所以任何使用于Redis的迁移工具同样也适用于Pika，Redis-cli本身提供了一个pipe参数来完成Redis到Redis
 - 迁移过程中，不断读取aof新增内容
 - 错误输出
 - 线程并行方式代替串行方式，提高迁移效率
