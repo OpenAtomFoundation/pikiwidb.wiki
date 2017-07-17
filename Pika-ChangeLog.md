@@ -1,5 +1,23 @@
 # pika更新日志
 
+# pika 2.2.4
+
+## Bug修复：
+1. 修复hscan, zscan, sscan在同时传入count和match时，会扫描累计满足count个match pattern的错误
+2. 修复aof_to_pika的在大value时会变慢的问题
+
+## 优化：
+1. 支持delbackup命令，删除dump目录下除正在使用（全同步中）的db快照外的其他快照
+2. 支持expire-dump-days配置，可以按天自动给删除不需要的db快照
+3. 支持time命令
+4. 更新pink到3.0.4，重构并优化pink
+
+## 注意事项
+1. pika从2.1.4推荐需要使用gcc 4.8+版本编译，更新gcc后执行make distclean && make __REL=1编译
+2. 仅支持从2.1.0+版本平滑升级到2.2.4，如果从更早版本升级，请看2.1.0的注意事项
+
+---
+
 # pika 2.2.3
 
 ## Bug修复：
