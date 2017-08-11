@@ -20,3 +20,4 @@
 [原文链接](https://deep011.github.io/)
 
 1. [pika性能测试](https://deep011.github.io/pika_benchmark)
+2. [rocksdb options(5.0.1)](https://deep011.github.io/rocksdb_options)
