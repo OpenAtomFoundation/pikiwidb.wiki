@@ -15,3 +15,8 @@
 
 1. [升级pika遇到的问题解决及反思](http://www.jianshu.com/p/bbfc70b428d6)
 2. [pika做为codis server](http://www.jianshu.com/p/07bc0483e56c)
+
+## 3. [deep011](https://github.com/deep011)
+[原文链接](https://deep011.github.io/)
+
+1. [pika性能测试](https://deep011.github.io/pika_benchmark)
