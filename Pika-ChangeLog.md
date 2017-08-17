@@ -11,6 +11,7 @@
 1. 大幅度优化pika_to_redis工具，并且支持redis auth
 2. 优化全同步的速度
 3. 主从同步异常后，用无限重试取代之前进入直接sync_error状态，解决由于already exist错误导致的主从无法发重新建立的问题
+4. 调整Makefile，优化编译体验
 
 ## 注意事项
 1. pika从2.1.4推荐需要使用gcc 4.8+版本编译，更新gcc后执行make distclean && make编译
