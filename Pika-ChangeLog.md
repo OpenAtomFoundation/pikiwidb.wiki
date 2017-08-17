@@ -6,6 +6,7 @@
 1. 修复在断网并恢复后有可能导致主从长时间无法恢复数据同步的问题
 2. 修复delbackup和dump-expire可能导致备份数据删除不完整的问题
 3. 修复codis下slot_num的错误问题
+4. 修复了codis下slot迁移会丢失同名其它类型数据的问题
 
 ## 优化：
 1. 大幅度优化pika_to_redis工具，并且支持redis auth
