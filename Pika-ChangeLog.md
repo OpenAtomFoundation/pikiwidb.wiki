@@ -13,6 +13,7 @@
 
 3. 优化在连接数和请求数据同时较大(如执行HGETALL等命令)时pika内存占用多的问题
 4. 取消编译时对protobuf的依赖，编译更容易
+5. 新增pika_to_txt，txt_to_pika工具，支持将kv数据从pika导入到文本，或反向导回
 
 ## 注意事项
 1. pika从2.1.4推荐需要使用gcc 4.8+版本编译，更新gcc后执行make distclean && make编译
