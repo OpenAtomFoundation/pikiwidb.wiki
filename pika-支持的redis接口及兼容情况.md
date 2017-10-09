@@ -50,8 +50,8 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |接口|lindex|linsert|llen|lpop|lpush|lpushx|lrange|lrem|lset|ltrim|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
-|接口|rpop|rpoplpush|rpush|rpush|blpop|brpop|brpoplpush|
-|状态|o|o|o|o|x|x|x|
+|接口|rpop|rpoplpush|rpush|blpop|brpop|brpoplpush|
+|状态|o|o|o|x|x|x|
 
 ## set
 
