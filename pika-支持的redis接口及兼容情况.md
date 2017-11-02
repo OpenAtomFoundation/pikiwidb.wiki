@@ -11,31 +11,37 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 ---
 
-## string
-
-|接口|set|get|del|exists|expire|expireat|persist|ttl|append|
+## Keys
+|接口|DEL|DUMP|EXISTS|EXPIRE|EXPIREAT|KEYS|MIGRATE|MOVE|OBJECT|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|o|o|o|o|o|o|o|o|o|
-|接口|decr|decrby|getrange|getset|incr|incrby|incrbyfloat|mget|mset|msetnx|
-|状态|o|o|o|o|o|o|o|o|o|o|
-|接口|setex|setnx|setrange|strlen|pexpire|pexpireat|pttl|rename|renamenx|bitcount|
-|状态|o|o|o|o|!|!|o|x|x|!|
-|接口|bitop|getbit|psetex|setbit|dump|keys|migrate|move|object|randomkey|
-|状态|!|!|x|!|x|o|x|x|x|x|
-|接口|scan|restore|sort|type|bitpos|pfadd|pfcount|pfmerge|
-|状态|!|x|x|!|!|o|o|o|
+|状态|o|x|o|o|o|o|x|x|x|
+|接口|PERSIST|PEXPIRE|PEXPIREAT|PTTL|PANDOMKEY|RENAME|RENAMENX|RESTORE|SORT|
+|状态|o|!|!|o|x|x|x|x|x|
+|接口|TOUCH|TTL|TYPE|UNLINK|WAIT|SCAN|
+|状态|x|o|!|x|x|!|
 
 **备注:**  
 
-* pexpire：无法精确到毫秒，底层会自动截断按秒级别进行处理;  
+* PEXPIRE：无法精确到毫秒，底层会自动截断按秒级别进行处理;  
 
-* pexpireat：无法精确到毫秒，底层会自动截断按秒级别进行处理;  
+* PEXPIREAT：无法精确到毫秒，底层会自动截断按秒级别进行处理; 
+* SCAN：会顺序迭代当前db的快照，由于pika允许重名五次，所以scan有优先输出顺序，依次为：string -> hash -> list -> zset -> set;  
+* TYPE：另外由于pika允许重名五次，所以type有优先输出顺序，依次为：string -> hash -> list -> zset -> set，如果这个key在string中存在，那么只输出sting，如果不存在，那么则输出hash的，依次类推。
 
-* scan：会顺序迭代当前db的快照，由于pika允许重名五次，所以scan有优先输出顺序，依次为：string -> hash -> list -> zset -> set;  
+## Strings
 
-* type：另外由于pika允许重名五次，所以type有优先输出顺序，依次为：string -> hash -> list -> zset -> set，如果这个key在string中存在，那么只输出sting，如果不存在，那么则输出hash的，依次类推。
+|接口|APPEND|BITCOUNT|BITFIELD|BITOP|BITPOS|DECR|DECRBY|GET|GETBIT|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|状态|o|o|x|!|o|o|o|o|!|
+|接口|GETRANGE|GETSET|INCR|INCRBY|INCRBYFLOAT|MGET|MSET|MSETNX|STRLEN|
+|状态|o|o|o|o|o|o|o|o|o|o|
+|接口|PSETEX|SET|SETBIT|SETEX|SETNX|SETRANGE|
+|状态|x|o|!|o|o|o|
 
-* bit操作：与redis不同，pika的bit操作范围为2^18 
+
+**备注:**  
+
+* BIT操作：与Redis不同，Pika的bit操作范围为2^18 
 
 ## hash
 
