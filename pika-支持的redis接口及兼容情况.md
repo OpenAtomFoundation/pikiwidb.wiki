@@ -43,49 +43,49 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * BIT操作：与Redis不同，Pika的bit操作范围为2^18 
 
-## hash
+## Hashes
 
-|接口|hdel|hexists|hget|hgetall|hincrby|hincrbyfloat|hkeys|hlen|hmget|hmset|
+|接口|HDEL|HEXISTS|HGET|HGETALL|HINCRBY|HINCRBYFLOAT|HKEYS|HLEN|HMGET|HMSET|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
-|接口|hset|hsetnx|hvals|hscan|hstrlen|
+|接口|HSET|HSETNX|HVALS|HSCAN|HSTRLEN|
 |状态|o|o|o|o|o|
 
-## list
+## Lists
 
-|接口|lindex|linsert|llen|lpop|lpush|lpushx|lrange|lrem|lset|ltrim|
+|接口|LINDEX|LINSERT|LLEN|LPOP|LPUSH|LPUSHX|LRANGE|LREM|LSET|LTRIM|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
-|接口|rpop|rpoplpush|rpush|rpushx|blpop|brpop|brpoplpush|
+|接口|RPOP|RPOPLPUSH|RPUSH|RPUSHX|BLPOP|BRPOP|BRPOPLPUSH|
 |状态|o|o|o|o|x|x|x|
 
-## set
+## Sets
 
-|接口|sadd|scard|sdiff|sdiffstore|sinter|sinterstore|sismember|smembers|smove|spop|
+|接口|SADD|SCARD|SDIFF|SDIFFSTORE|SINTER|SINTERSTORE|SISMEMBER|SMEMBERS|SMOVE|SPOP|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
-|接口|srandmember|srem|sunion|sunionstore|sscan|
+|接口|SRANDMEMBER|SREM|SUNION|SUNIONSTORE|SSCAN|
 |状态|!|o|o|o|o|
 
 **备注：**  
 
-* srandmember：时间复杂度O( n )，耗时较多
+* SRANDMEMBER：时间复杂度O( n )，耗时较多
 
-## zset
+## Sorted Sets
 
-|接口|zadd|zcard|zcount|zincrby|zrange|zrangebyscore|zrank|zrem|zremrangebyrank|zremrangebyscore|
+|接口|ZADD|ZCARD|ZCOUNT|ZINCRBY|ZRANGE|ZRANGEBYSCORE|ZRANK|ZREM|ZREMRANGEBYRANK|ZREMRANGEBYSCORE|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
-|接口|zrevrange|zrevrangebyscore|zrevrank|zscore|zunionstore|zinterstore|zscan|zrangebylex|zlexcount|zremrangebylex|
+|接口|ZREVRANGE|ZREVRANGEBYSCORE|ZREVRANK|ZSCORE|ZUNIONSTORE|ZINTERSTORE|ZSCAN|ZRANGEBYLEX|ZLEXCOUNT|ZREMRANGEBYLEX|
 |状态|o|o|o|!|o|o|o|o|o|o|
 
 **备注：**  
 
-* zscore：目前支持的数据范围是[-10^13, 10^13]。精度支持10e-5(小数点后5位)，小于Redis的数据范围；
+* ZSCORE：目前支持的数据范围是[-10^13, 10^13]。精度支持10e-5(小数点后5位)，小于Redis的数据范围；
 
-## hyperloglog
+## HyperLogLog
 
-|接口|pfadd|pfcount|pfmerge|
+|接口|PFADD|PFCOUNT|PFMERGE|
 |:-:|:-:|:-:|:-:|
 |状态|o|o|o|
 
@@ -93,21 +93,21 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * 50w以内误差均小于1%, 100w以内误差小于3%, 但付出了时间代价.
 
-## geo
+## GEO
 
-|接口|geoadd|geodist|geohash|geopos|georadius|georadiusbymember|
+|接口|GEOADD|GEODIST|GEOHASH|GEOPOS|GEORADIUS|GEORADIUSBYMEMBER|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|
 
 **备注：**
 
-* GEO实现依赖`zset`数据结构, 所以HASH位数只有13位, 较Redis精度有所差距.
-* `georadius`和`georadiusbymember`默认输出是无序的.
+* GEO实现依赖`Sorted Sets`数据结构, 所以HASH位数只有13位, 与Redis精度有所差距.
+* `GEORADIUS`和`GEORADIUSBYMEMBER`默认输出是无序的.
 
 
 ## 管理命令（这里仅列出pika兼容的）
 
-|接口|info|config|client|ping|bgsave|	shutdown|select|
+|接口|INFO|CONFIG|CLIENT|PING|BGSAVE|SHUTDOWN|SELECT|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|!|!|!|o|o|o|!|
 
@@ -119,8 +119,9 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * client：当前client命令支持client list及client kill，client list显示的内容少于redis；  
 
-* select：该命令为摆设，可以执行，会返回成功，但无任何效果。
+* select：该命令为摆设，可以执行，会返回成功，但无任何效果;
 
+* ping: 该命令仅支持无参数使用，即使用`PING`，客户端返回`PONG`.
 ---
 
 ## 重要说明  
