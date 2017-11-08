@@ -27,6 +27,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 * PEXPIREAT：无法精确到毫秒，底层会自动截断按秒级别进行处理; 
 * SCAN：会顺序迭代当前db的快照，由于pika允许重名五次，所以scan有优先输出顺序，依次为：string -> hash -> list -> zset -> set;  
 * TYPE：另外由于pika允许重名五次，所以type有优先输出顺序，依次为：string -> hash -> list -> zset -> set，如果这个key在string中存在，那么只输出sting，如果不存在，那么则输出hash的，依次类推。
+* KEYS: KEYS命令支持参数支持扫描指定类型的数据，用法如 "keys * [string, hash, list, zset, set]"
 
 ## Strings
 

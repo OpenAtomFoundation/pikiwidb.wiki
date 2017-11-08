@@ -36,3 +36,6 @@ pika将readonly配置从config set命令中独立出来变为独立命令，不�
 
 #### dumpoff
 强行终止正在执行的dump进程(bgsave)，执行该命令后备份会立即停止然后在dump目录下生成一个dump-failed文件夹
+
+#### delbackup
+删除dump目录下除正在使用（全同步中）的db快照外的其他快照
