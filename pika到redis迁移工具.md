@@ -2,7 +2,7 @@
 pika_to_redis
 
 ## 位置：
-pika/third/nemo/tools/migrator/pika_to_redis
+pika/tools/pika_to_redis
 
 ## 目的：
 离线迁移pika数据到redis
@@ -18,10 +18,6 @@ Pika兼容Redis协议，所以任何使用于Redis的迁移工具同样也适用
 ## 实现：
 ### migrator线程
 1. 扫描不同数据类型的分库
-2. 将扫描到key分发给parser线程
-
-### parser线程 
-1. 接收migrator发送的key
 2. 将key进行解析成响应数据redis指令
 3. 将解析好的redis指令加载到sender的发送buf中
 
@@ -31,12 +27,10 @@ Pika兼容Redis协议，所以任何使用于Redis的迁移工具同样也适用
 
 ## 使用：
 ```
-Usage: ./pika_to_redis db_path <ip> <port> <num_sender>
-$ ./pika_to_redis ~/db 127.0.0.1 6379 20
+Usage: ./pika_to_redis db_path ip port thread_number [password]
+$ ./pika_to_redis ~/db 127.0.0.1 6379 20 123456
 
 ```
 
 ## 地址：
-- 代码：https://github.com/Qihoo360/nemo/tree/pika_to_redis/tools/migator
-- 实现过程：
-https://github.com/Qihoo360/pika/wiki/pika_to_redis%E5%AE%9E%E7%8E%B0%E8%BF%87%E7%A8%8B%E5%92%8C%E5%88%86%E6%9E%90%E7%BB%93%E6%9E%9C
+- 代码：https://github.com/Qihoo360/pika/tree/master/tools/pika_to_redis
