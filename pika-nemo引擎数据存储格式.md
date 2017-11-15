@@ -40,7 +40,7 @@ b.每个Set键的元信息对应的落盘kv存储格式
 
 Set结构的存储和hash结构基本是相同的，只是Set中每个元素对应的落盘kv中，值的部分只有version和ttl，没有value字段。
 ## 5. ZSet结构的存储
-ZSet存储结构是一个有序Set，所以对于每个元素，增加了一个落盘kv，在这个增加的罗盘 kv的键部分，把该元素对应的score值整合进去，这样便于依据Score值进行排序（因为从rocksdb内拿出的数据时按键排序的），下面是落盘kv的存储形式。
+ZSet存储结构是一个有序Set，所以对于每个元素，增加了一个落盘kv，在这个增加的落盘kv的键部分，把该元素对应的score值整合进去，这样便于依据score值进行排序（因为从rocksdb内拿出的数据时按键排序的），下面是落盘kv的存储形式。
 a. score值在value部分的落盘kv存储格式
 ![](http://ww1.sinaimg.cn/large/c2cd4307jw1f6nbzzqa64j20oa068jrk.jpg)
 
