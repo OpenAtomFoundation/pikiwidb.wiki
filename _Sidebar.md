@@ -14,8 +14,8 @@
     - [info信息说明](pika-info%E4%BF%A1%E6%81%AF%E8%AF%B4%E6%98%8E)
     - [部分管理指令说明](pika%E7%9A%84%E4%B8%80%E4%BA%9B%E7%AE%A1%E7%90%86%E5%91%BD%E4%BB%A4%E6%96%B9%E5%BC%8F%E8%AF%B4%E6%98%8E)
     - [差异化管理命令](pika-%E5%B7%AE%E5%BC%82%E5%8C%96%E7%AE%A1%E7%90%86%E5%91%BD%E4%BB%A4)
-    - [Pika双主使用文档](wiki/Pika双主文档)
-    - [Pika订阅文档](wiki/Pub-Sub使用)
+    - [Pika双主](wiki/Pika双主文档)
+    - [Pika订阅](wiki/Pub-Sub使用)
 
 - 设计与实现
     - [整体架构](pika-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84)
