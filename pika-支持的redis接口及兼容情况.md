@@ -102,9 +102,18 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 **备注：**
 
-* GEO实现依赖`Sorted Sets`数据结构, 所以HASH位数只有13位, 与Redis精度有所差距.
+* GEO实现依赖Sorted Sets数据结构, 所以HASH位数只有13位, 与Redis精度有所差距.
 * `GEORADIUS`和`GEORADIUSBYMEMBER`默认输出是无序的.
 
+## Pub/Sub
+
+|接口|PSUBSCRIBE|PUBSUB|PUBLISH|PUNSUBSCRIBE|SUBSCRIBE|UNSUBSCRIBE|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|状态|o|o|o|o|o|o|
+
+**备注：**
+
+* 暂不支持keyspace notifications
 
 ## 管理命令（这里仅列出pika兼容的）
 
