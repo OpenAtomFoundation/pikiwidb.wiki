@@ -7,7 +7,7 @@ pika/tools/pika_to_txt
 ## 目的：
 #### 离线迁移pika的kv数据到txt文本
 
-## TXT格式:
+## txt格式:
 #### [key_length][key][value_length][value]
 注意: 长度使用`uint32_t `
 
