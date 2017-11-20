@@ -33,4 +33,4 @@
 - [kv数据txt文本迁移Pika工具](wiki/txt_to_pika工具)
 
 ## Develop
-- [pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
+- [Pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
