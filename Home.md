@@ -1,5 +1,5 @@
 ## 概况
-- [pika介绍](wiki/pika-%E4%BB%8B%E7%BB%8D)
+- [Pika介绍](wiki/pika-%E4%BB%8B%E7%BB%8D)
 - [FAQ](wiki/FAQ)
 - [更新日志](https://github.com/Qihoo360/pika/wiki/Pika-ChangeLog)
 - [社区贡献文档](https://github.com/Qihoo360/pika/wiki/ArticlesFromUsers)
@@ -26,9 +26,9 @@
 ## 工具包
 - [新，旧，可读三类binlog转换工具](wiki/%E6%96%B0%EF%BC%8C%E6%97%A7%EF%BC%8C%E5%8F%AF%E8%AF%BB-%E4%B8%89%E7%B1%BBbinlog%E8%BD%AC%E6%8D%A2%E5%B7%A5%E5%85%B7)
 - [根据时间戳恢复数据工具](wiki/%E6%A0%B9%E6%8D%AE%E6%97%B6%E9%97%B4%E6%88%B3%E6%81%A2%E5%A4%8D%E6%95%B0%E6%8D%AE%E5%B7%A5%E5%85%B7)
-- [Redis到pika迁移工具](wiki/Redis%E5%88%B0pika%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
-- [Redis请求实时copy到pika工具](wiki/Redis%E8%AF%B7%E6%B1%82%E5%AE%9E%E6%97%B6copy%E5%88%B0pika%E5%B7%A5%E5%85%B7)
-- [pika到Redis迁移工具](wiki/pika%E5%88%B0redis%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
+- [Redis到Pika迁移工具](wiki/Redis%E5%88%B0pika%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
+- [Redis请求实时copy到Pika工具](wiki/Redis%E8%AF%B7%E6%B1%82%E5%AE%9E%E6%97%B6copy%E5%88%B0pika%E5%B7%A5%E5%85%B7)
+- [Pika到Redis迁移工具](wiki/pika%E5%88%B0redis%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
 - [Pika的kv数据写入txt文本工具](wiki/pika_to_txt工具)
 - [kv数据txt文本迁移Pika工具](wiki/txt_to_pika工具)
 
