@@ -88,6 +88,14 @@ db-sync-speed : -1
 # replication
 # slaveof : master-ip:master-port
 
+# 配置双主或Hub需要的server id
+server-id : 1
+
+# 双主配置
+double-master-ip :	双主对端Ip
+double-master-port :	双主对端Port
+double-master-server-id :	双主对端server id
+ 
 ###################
 ## Critical Settings
 ###################
