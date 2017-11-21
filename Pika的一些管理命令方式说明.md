@@ -23,7 +23,13 @@ drwxr-xr-x 1 root root 42 4月  22 13:47 pika8221-20160422
 ~~~
 "/data3/pika_test/dump/"是dump的路径，"pika9221-"为dump_prefix，20160422是dump的日期
 
+## delbackup
+删除dump目录下除正在使用（全同步中）的db快照外的其他快照
 
+```
+xxx.qihoo.net:8221> DELBACKUP
+OK
+```
 
 ## info keyspace
 执行方式是“info keyspace 1”，“info keyspace 0”和”info keyspace“， “info keyspace”和“info keyspace 0”等价；  
