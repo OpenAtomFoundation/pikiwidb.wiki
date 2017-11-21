@@ -14,8 +14,8 @@
  		...
 		# The peer-master config
  		double-master-ip : 	192.168.10.2 	配置另一个主的ip
- 		double-master-port : 9220			配置另一个主的port
- 		double-master-server-id :	2		配置另一个主的server id (注意不要与本机server id和已经连接的slave的sid重复)
+ 		double-master-port : 9220		配置另一个主的port
+ 		double-master-server-id :	2	配置另一个主的server id (注意不要与本机server id和已经连接的slave的sid重复)
  	
  	修改双主B的`pika.conf`配置文件
  	
@@ -25,8 +25,8 @@
  		...
  		# The peer-master config
  		double-master-ip : 	192.168.10.1	配置另一个主的ip
- 		double-master-port : 9220			配置另一个主的port
- 		double-master-server-id :	1		配置另一个主的server id (注意不要与本机server id和已经连接的slave的sid重复)
+ 		double-master-port : 9220		配置另一个主的port
+ 		double-master-server-id :	1	配置另一个主的server id (注意不要与本机server id和已经连接的slave的sid重复)
  		
 * 分别启动两个Pika实例, 使用`info`查看信息
 
