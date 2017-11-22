@@ -6,7 +6,7 @@
 
 
 ## Pika 发布订阅命令
-#####以下为Pub/Sub发布订阅命令, 与Redis完全兼容
+##### 以下为Pub/Sub发布订阅命令, 与Redis完全兼容
 
 * PUBSUB subcommand [argument [argument ...]]
 * PUBLISH channel message
