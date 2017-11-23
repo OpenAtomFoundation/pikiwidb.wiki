@@ -57,7 +57,7 @@ dump-exipre: 0
 pidfile : /data1/pika9001/pid/9001.pid
  
 # Max Connection 
-maxconnection : 20000
+maxclients : 20000
  
 # rocks-db的sst文件体积，sst文件是层级的，文件越小，速度越快，合并代价越低，但文件数量就会超多，而文件越大，速度相对变慢，合并代价大，但文件数量会很少，默认是 20M
 target-file-size-base : 20971520
@@ -113,4 +113,7 @@ max-background-compactions : 1
 
 # max-cache-files default is 5000
 max-cache-files : 5000
+
+# max_bytes_for_level_multiplier: default is 10, you can change it to 5
+max-bytes-for-level-multiplier : 10
 ```
