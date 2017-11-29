@@ -1,6 +1,6 @@
 ## pika 配置
 
-server-id：需要互相同步的pika实例，每个实例配唯一一个serverid，比如1，2，3...
+server-id：需要互相同步的pika实例，每个实例配唯一一个server id，比如1，2，3...
 
 
 
