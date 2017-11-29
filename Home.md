@@ -15,6 +15,7 @@
 - [差异化管理命令](wiki/pika-%E5%B7%AE%E5%BC%82%E5%8C%96%E7%AE%A1%E7%90%86%E5%91%BD%E4%BB%A4)
 - [Pika双主](wiki/Pika双主文档)
 - [Pika订阅](wiki/Pub-Sub使用)
+- [Pika_Hub](wiki/pika_hub配置使用)
 
 ##  设计与实现
 - [整体架构](wiki/pika-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84)
