@@ -1,7 +1,7 @@
 ### 1 编译安装
 
 #### Q1: 支持的系统？
-A1： 目前只支持Linux环境，包括Centos，Ubuntu； **不支持Windowns, Mac**
+A1： 目前只支持Linux环境，包括Centos，Ubuntu； **不支持Windows, Mac**
 
 #### Q2: 怎么编译安装？
 A2： 参考[编译安装wiki](https://github.com/Qihoo360/pika/wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
