@@ -32,5 +32,5 @@ Parameters:
 -p: the target port
 -a: the target auth
 -v: show more information
-Example: ./aof_to_pika -i ./appendonly.aof -h 127.0.0.1 -p 6379 -a abc -v
+Example: ./aof_to_pika -i ./appendonly.aof -h [pika_ip] -p [pika_port] -a abc -v
 ```
