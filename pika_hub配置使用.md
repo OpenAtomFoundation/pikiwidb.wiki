@@ -51,7 +51,7 @@ __info-log-level__ : pika_hub的log级别，1->Info; 2->Warn; 3->Error; 4->Fatal
 
 __pika-servers__ : 所有需要进行跨机房同步的pika实例的ip:port:serverid:password信息，以逗号分隔             
 
-​			   例：XX1,XX1,XX1,XX1:9221:1:abc,XX2,XX2,XX2,XX2:9221:2:def,XX3,XX3,XX3,XX3:9221:3:ghi
+​			   例：XX1.XX1.XX1.XX1:9221:1:abc,XX2.XX2.XX2.XX2:9221:2:def,XX3.XX3.XX3,XX3:9221:3:ghi
 
 __daemonize__: 以daemon形式运行
 
@@ -95,9 +95,9 @@ __requirepass__: pika_hub管理端口密码
 
 transfer server_id new_pika_ip new_pika_port
 
-例：transfer 1 XX1,XX1,XX1,XX1 9221
+例：transfer 1 XX1.XX1.XX1.XX1 9221
 
-执行后，pika_hub的primary节点会将对将server_id 1的pika转移XX1,XX1,XX1,XX1:9221上
+执行后，pika_hub的primary节点会将对将server_id 1的pika转移XX1.XX1.XX1.XX1:9221上
 
 __注__: transfer命令只是在线转移pika故障实例，并没有持久化到配置文件的pika-servers中，执行后，需要人工修改所有pika_hub的配置文件来确保配置持久化
 
@@ -115,8 +115,8 @@ pika_hub支持新增pika实例同步，具体操作步骤如下：
 
    copy exist_pika_server_id  new_pika_server_id new_pika_ip new_pika_port
 
-   例：copy 1 2 XX2,XX2,XX2,XX2 9221
+   例：copy 1 2 XX2.XX2.XX2.XX2 9221
 
-   执行后， XX2,XX2,XX2,XX2:9221以server_id 2的身份加入pika_hub同步
+   执行后， XX2.XX2.XX2.XX2:9221以server_id 2的身份加入pika_hub同步
 
 __注__: copy命令只是在线添加pika实例，并没有持久化到配置文件的pika-servers中，执行后，需要人工修改所有pika_hub的配置文件来确保配置持久化
