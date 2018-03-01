@@ -11,14 +11,16 @@ server-id：需要互相同步的pika实例，每个实例配唯一一个server 
 
 floyd-servers : raft集群所有节点的ip:port信息，节点见以逗号分隔
 
-​                          例：XX1,XX1,XX1,XX1:9211,XX2,XX2,XX2,XX2:9211,XX3,XX3,XX3,XX3:9211
+​                          例：XX1.XX1.XX1.XX1:9211,XX2.XX2.XX2.XX2:9211,XX3.XX3.XX3.XX3:9211
+
 floyd-local-ip : raft集群对应本节点的ip信息
 
-​                          例：XX1,XX1,XX1,XX1
+​                          例：XX1.XX1.XX1.XX1
 
 floyd-local-port : raft集群对应本节点的port信息
 
 ​                          例：9211
+
 floyd-path : raft集群对应本节点的工作目录
 
 ​			  例：./floyd
@@ -40,7 +42,9 @@ __log-path__ : pika_hub的log路径
 ---
 
 __max-log-file-size__ : pika_hub的log可按大小自动切分，单位字节
+
 __log-file-time-to-roll__ : pika_hub的log可按时间自动切分，单位秒
+
 __info-log-level__ : pika_hub的log级别，1->Info; 2->Warn; 3->Error; 4->Fatal
 
 ---
