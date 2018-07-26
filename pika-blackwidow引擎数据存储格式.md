@@ -39,8 +39,8 @@ blackwidow中的set由两部分构成，元数据(meta_key, meta_value), 和普�
 
 meta_key实际上就是set集合的key, 而meta_value由三个部分构成: 4Bytes的Set size(用于存储当前Set集合的大小) + 4Bytes的Version(用于秒删功能) + 4Bytes的Timestamp(用于记录我们给这个set集合设置的超时时间的时间戳， 默认为0)
 
-2. hash表中data_key和data_value的落盘方式:
-![](https://i.imgur.com/nbtd7ud.png)
+2. set集合中data_key和data_value的落盘方式:
+![](https://i.imgur.com/d2ctqPo.png)
 
 data_key由四个部分构成: 4Bytes的Key size(用于记录后面追加的key的长度，便与解析) + key的内容 + 4Bytes的Version + member的内容， 由于set集合只需要存储member, 所以data_value实际上就是空串
 
