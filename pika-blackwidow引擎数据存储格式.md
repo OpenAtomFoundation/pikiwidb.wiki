@@ -14,7 +14,7 @@ blackwidow中的hash表由两部分构成，元数据(meta_key, meta_value), 和
 meta_key实际上就是hash表的key, 而meta_value由三个部分构成: 4Bytes的Hash size(用于存储当前hash表的大小) + 4Bytes的Version(用于秒删功能) + 4Bytes的Timestamp(用于记录我们给这个Hash表设置的超时时间的时间戳， 默认为0)
 
 2. hash表中data_key和data_value的落盘方式:
-![](https://i.imgur.com/s1vGiZG.png)
+![](https://i.imgur.com/phiBsqd.png)
 
 data_key由四个部分构成: 4Bytes的Key size(用于记录后面追加的key的长度，便与解析) + key的内容 + 4Bytes的Version + Field的内容， 而data_value就是hash表某个field对应的value。
 
