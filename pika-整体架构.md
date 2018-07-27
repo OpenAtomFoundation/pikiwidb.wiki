@@ -1,1 +1,1 @@
-![整体架构图](http://ww4.sinaimg.cn/large/c2cd4307gw1f6m744m8g0j20fu0k1763.jpg)
+![整体架构图](https://i.imgur.com/3EddctB.png)
