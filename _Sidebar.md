@@ -37,7 +37,7 @@
     - [Pika到Redis迁移工具](pika%E5%88%B0redis%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
     - [Pika的kv数据写入txt文本工具](wiki/pika_to_txt工具)
     - [kv数据txt文本迁移Pika工具](wiki/txt_to_pika工具)
-    - [新旧引擎数据转换工具](wiki/新旧引擎数据转换工具)
+    - [新旧引擎数据转换工具](%E6%96%B0%E6%97%A7%E5%BC%95%E6%93%8E%E6%95%B0%E6%8D%AE%E8%BD%AC%E6%8D%A2%E5%B7%A5%E5%85%B7)
 
 
 - Develop
