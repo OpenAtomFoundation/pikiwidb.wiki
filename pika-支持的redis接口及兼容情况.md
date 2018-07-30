@@ -78,11 +78,8 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
 |接口|ZREVRANGE|ZREVRANGEBYSCORE|ZREVRANK|ZSCORE|ZUNIONSTORE|ZINTERSTORE|ZSCAN|ZRANGEBYLEX|ZLEXCOUNT|ZREMRANGEBYLEX|
-|状态|o|o|o|!|o|o|o|o|o|o|
+|状态|o|o|o|o|o|o|o|o|o|o|
 
-**备注：**  
-
-* ZSCORE：目前支持的数据范围是[-10^13, 10^13]。精度支持10e-5(小数点后5位)，小于Redis的数据范围；
 
 ## HyperLogLog
 
@@ -98,12 +95,11 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 |接口|GEOADD|GEODIST|GEOHASH|GEOPOS|GEORADIUS|GEORADIUSBYMEMBER|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|o|o|o|o|o|o|
+|状态|x|x|x|x|x|x|
 
 **备注：**
 
-* GEO实现依赖Sorted Sets数据结构, 所以HASH位数只有13位, 与Redis精度有所差距.
-* `GEORADIUS`和`GEORADIUSBYMEMBER`默认输出是无序的.
+* Pika3.0暂时将GEO相关功能关闭，后续考虑重新开放
 
 ## Pub/Sub
 
@@ -136,9 +132,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 ## 重要说明  
 
-* 重名问题：由于pika每个类型独立运作， 所以允许重名。例如在key abc在string中存在的时候也同样允许在hash中存在，一个key最多重名5次（5大类型），但在同一接口中是无法重名的。所以建议在使用的时候对于不同类型不要使用完全相同的key;  
-
-* 长度问题：pika kv的key value长度没有限制，其他数据结构hash zset set list 的key长度限制255， value没有限制。  
+* 重名问题：由于pika每个类型独立运作， 所以允许重名。例如在key abc在string中存在的时候也同样允许在hash中存在，一个key最多重名5次（5大类型），但在同一接口中是无法重名的。所以建议在使用的时候对于不同类型不要使用完全相同的key;    
 
 * 分库问题：pika不支持redis的多个库功能（db0，db1，db2），对于pika只有一个库，也就是db0，select命令在pika中可以执行，但实际上没有任何效果。  
 
