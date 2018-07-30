@@ -1,6 +1,4 @@
 
-![线程模型](https://i.imgur.com/bxfaTjr.png)
-
 pika使用的是多线程模型，使用多个工作线程来进行读写操作，由底层blackwidow引擎来保证线程安全，线程分为11种：
 
 - PikaServer：主线程
