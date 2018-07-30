@@ -37,6 +37,8 @@
     - [Pika到Redis迁移工具](pika%E5%88%B0redis%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
     - [Pika的kv数据写入txt文本工具](wiki/pika_to_txt工具)
     - [kv数据txt文本迁移Pika工具](wiki/txt_to_pika工具)
+    - [新旧引擎数据转换工具](wiki/新旧引擎数据转换工具)
+
 
 - Develop
     - [Pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
