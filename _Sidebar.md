@@ -17,7 +17,7 @@
     - [Pika双主](wiki/Pika双主文档)
     - [Pika订阅](wiki/Pub-Sub使用)
     - [Pika_Hub配置使用](wiki/pika_hub配置使用)
-    - [如何升级到Pika3.0] (/wiki/如何升级到Pika3.0)
+    - [如何升级到Pika3.0] (wiki/如何升级到Pika3.0)
 
 
 - 设计与实现
