@@ -126,7 +126,7 @@ identify-binlog-type : new
 
 ###################
 #Critical Settings#
-#    危险参数     #
+#    危险参数      #
 ###################
 # write2file文件体积, 默认为100MB, 一旦启动不可修改,  limited in [1K, 2G]
 binlog-file-size : 104857600
