@@ -38,9 +38,10 @@ a.关闭从库的salve-read-only参数确保从库可写
 b.程序端修改连接ip为从库地址, 将程序请求全部转向从库
 c.在从库断开(slaveof no one)与主库的同步, 完成整个切主操作
 ```
-12. 通过config set将identify-binlog-type配置为no并修改配置文件中该参数的值为no, 如果config set报错那么意味着你忽略了上个步骤中的c步骤
+12. 通过config set将identify-binlog-type配置为new并修改配置文件中该参数的值为new, 如果config set报错那么意味着你忽略了上个步骤中的c步骤
 13. 此时整个升级已完成, 你获得了一个单点的pika3.0.0实例, 若需补充从库, 你可新建一个新的空的pika3.0.0实例并通同slaveof ip:port force命令来非常简单的实现主从集群的创建, 该命令能够完整同步数据后自动转换为增量同步
 
 ## 注意事项：
 * 由于Pika3.0的引擎在数据存储格式上做了重新的设计，新引擎比老引擎更加节省空间，所以升级完毕后，发现Pika3.0的db要比原来小这是正常的现象
 * 在数据量比较大的情况下，使用nemo_to_blackwidow工具将Nemo格式的db转换成blackwidow格式的db可能花费的时间比较久，在转换的过程中可能主库当时dump时对应的位置的binlog会被清除掉，导致最后无法进行增量同步，所以在升级之前要将原先的主库的binlog生命周期设置得长一些(修改expire-logs-days和expire-logs-nums配置项)
+* 由于我们在pika3.0的版本对binlog格式做了修改，为了兼容老的版本，我们提供了identify-binlog-type选项，这个选项只有pika身份为从库的时候生效，当identify-binlog-type选项值为new的时候，表示将主库发送过来的binlog按照新版本格式进行解析(pika3.0+), 当identify-binlog-type选项值为old的时候, 表示将主库发送过来的binlog按照老版本格式进行解析(pika2.3.3 ~ pika2.3.6)
