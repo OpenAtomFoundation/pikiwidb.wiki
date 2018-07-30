@@ -6,12 +6,12 @@ pika在2.3.3版本时为了确保同步的可靠性,增加了server-id验证功�
 * 如果你的pika非集群模式(单点), 且无法停机升级, 请在操作前为该pika补充一个从库
 
 ## 升级步骤:
-1. 为pika 从库的配置文件增加masterauth参数, 注意, 该参数的值需要与主库的requarepass参数配置相同, 否则会造成验证失败
+1. 为pika 从库的配置文件增加masterauth参数, 注意, 该参数的值需要与主库的requirepass参数配置相同, 否则会造成验证失败
 2. 使用新的(建议使用2.3.6)pika bin目录覆盖低版本目录
 3. 分别关闭pika主,从库并使用新的pika bin文件启动
 4. 登录从库恢复主从关系(若你的从库配置文件中已经配置了slaveof参数, 那么可忽略该步骤), 并观察同步状态是否为up
 5. 将3.0.0或以上版本的pika部署到本服务器
-6. 登录从库执行bgsave, 此时你可以在从库的dump目录中获取一份全新的备份, 确保其中的info文件在之后的步骤中不丢失, 例如你可以其中的信息复制一份
+6. 登录从库执行bgsave, 此时你可以在从库的dump目录中获取一份全新的备份, 确保其中的info文件在之后的步骤中不丢失, 例如你可以将其中的信息复制一份
 7. 使用pika3.0.0 tools目录中的nemo_to_blackwidow工具将读取该备份中的数据并生成与pika3.0.0新引擎匹配的数据文件, 该工具的使用方法为:  
 ```
 ./nemo_to_blackwidow nemo_db_path(需要读取的备份文件目录配置) blackwidow_db_path(需要生成的新数据文件目录配置) -n(线程数量, 请根据服务器性能酌情配置, 避免消耗过多硬件资源)
@@ -45,3 +45,4 @@ c.在从库断开(slaveof no one)与主库的同步, 完成整个切主操作
 * 由于Pika3.0的引擎在数据存储格式上做了重新的设计，新引擎比老引擎更加节省空间，所以升级完毕后，发现Pika3.0的db要比原来小这是正常的现象
 * 在数据量比较大的情况下，使用nemo_to_blackwidow工具将Nemo格式的db转换成blackwidow格式的db可能花费的时间比较久，在转换的过程中可能主库当时dump时对应的位置的binlog会被清除掉，导致最后无法进行增量同步，所以在升级之前要将原先的主库的binlog生命周期设置得长一些(修改expire-logs-days和expire-logs-nums配置项)
 * 由于我们在pika3.0的版本对binlog格式做了修改，为了兼容老的版本，我们提供了identify-binlog-type选项，这个选项只有pika身份为从库的时候生效，当identify-binlog-type选项值为new的时候，表示将主库发送过来的binlog按照新版本格式进行解析(pika3.0+), 当identify-binlog-type选项值为old的时候, 表示将主库发送过来的binlog按照老版本格式进行解析(pika2.3.3 ~ pika2.3.6)
+* Pika3.0对Binlog格式进行了更改，新版本的Binlog在记录更多数据的同时更加节省磁盘空间，所以在判断主从同步是否无延迟时不要去对比主从各自的binlog_offset，而是看master上的Replication项slave对应的lag是否接近于0
