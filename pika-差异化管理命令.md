@@ -5,14 +5,15 @@
 ---|---|---
 timeout                |o|o 
 requirepass            |o|o 
-log_level              |o|o 
-slowlog_log_slower_than|o|o 
-root_connection_num    |o|o 
+loglevel               |o|o 
+slowlog-log-slower-than|o|o 
+root-connection-num    |o|o 
+identify-binlog-type   |o|o
 maxmemory              |o|×
-write_buffer_size      |o|× 
-thread_num             |o|× 
+write-buffer-size      |o|× 
+thread-num             |o|× 
 port                   |o|× 
-db_path                |o|× 
+db-path                |o|× 
 daemonize              |o|×
 
 
