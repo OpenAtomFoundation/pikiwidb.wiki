@@ -140,7 +140,7 @@ max-background-flushes : 1
 # 指定后台压缩线程数量, 默认为1, 范围为[1, 4]
 max-background-compactions : 1
 
-# 允许pika缓存sst文件的个数, 默认为5000
+# DB可以使用的打开文件的数量, 默认为5000
 max-cache-files : 5000
 
 # pika引擎中层级因子, 用于控制每个层级与上一层级总容量的倍数关系, 默认为10(倍), 允许调整为5(倍) 
