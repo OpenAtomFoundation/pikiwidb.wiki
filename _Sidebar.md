@@ -31,12 +31,10 @@
     - [blackwidow存储引擎数据格式](pika-blackwidow%E5%BC%95%E6%93%8E%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F)
 
 - 工具包
-    - [根据时间戳恢复数据工具](%E6%A0%B9%E6%8D%AE%E6%97%B6%E9%97%B4%E6%88%B3%E6%81%A2%E5%A4%8D%E6%95%B0%E6%8D%AE%E5%B7%A5%E5%85%B7)
     - [Redis到Pika迁移工具](Redis%E5%88%B0pika%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
     - [Redis请求实时copy到Pika工具](Redis%E8%AF%B7%E6%B1%82%E5%AE%9E%E6%97%B6copy%E5%88%B0pika%E5%B7%A5%E5%85%B7)
     - [Pika到Redis迁移工具](pika%E5%88%B0redis%E8%BF%81%E7%A7%BB%E5%B7%A5%E5%85%B7)
     - [Pika的kv数据写入txt文本工具](wiki/pika_to_txt工具)
-  https://github.com/Axlgrep/pika-tools/tree/master/binlog_sender
     - [新旧引擎数据转换工具](%E6%96%B0%E6%97%A7%E5%BC%95%E6%93%8E%E6%95%B0%E6%8D%AE%E8%BD%AC%E6%8D%A2%E5%B7%A5%E5%85%B7)
     - [使用Binlog迁移数据工具](https://github.com/Qihoo360/pika/wiki/%E4%BD%BF%E7%94%A8binlog%E8%BF%81%E7%A7%BB%E6%95%B0%E6%8D%AE%E5%B7%A5%E5%85%B7)
 
