@@ -7,7 +7,7 @@
 ![](http://ww4.sinaimg.cn/large/c2cd4307gw1f6m745csxsj20fl0iojss.jpg)
  
 ## 流程
-- 打快照：阻写，并在这个过程中或的快照内容
+- 打快照：阻写(阻止客户端进行写db操作)，并在这个过程中获取快照内容
 - 异步线程拷贝文件：通过修改Rocksdb提供的BackupEngine拷贝快照中文件，这个过程中会阻止文件的删除
 
 ## 快照内容
