@@ -87,3 +87,21 @@ keys命令允许只输出指定数据结构的所有key, 如需输出所有结�
 
 ### slveof ip port [write2file-name] [write2file-pos] [force]
 slaveof命令允许通过指定write2file(binlog)的文件名称及同步位置来实现增量同步, force参数用于触发强行全量同步(适用于主库write2file被清理无法为从库提供增量同步的场景), 全量同步后pika会自动切换至增量同步
+
+### pkscanrange type key_start key_end [MATCH pattern] [LIMIT limit]
+对指定数据结构进行正向scan, 列出处于区间 [key_start, key_end] 的Key列表(如果type为string_with_value，则列出的是key-value列表)  
+* type： 指定需要scan数据结构的类型，{string_with_value | string | hash| list | zset | set}  
+* key_start： 返回的起始Key, 空字符串表示 -inf(无限小)  
+* key_end：返回的结束Key, 空字符串表示 +inf(无限大)  
+
+### pkrscanrange type key_start key_end [MATCH pattern] [LIMIT limit]
+类似于pkscanrange, 逆序
+
+### pkhscanrange key field_start field_end  [MATCH pattern] [LIMIT limit]
+列出指定hash table中处于区间 [field_start, field_end] 的 field-value 列表.
+* key：hash table对应的key
+* field_start： 返回的起始Field, 空字符串表示 -inf(无限小)
+* field_end：返回的结束Field, 空字符串表示 +inf(无限大)
+
+### pkhrscanrange key field_start field_end  [MATCH pattern] [LIMIT limit]  
+类似于pkhscanrange, 逆序
