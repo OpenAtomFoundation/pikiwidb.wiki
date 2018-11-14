@@ -13,7 +13,7 @@
     - [数据目录说明](pika-%E6%95%B0%E6%8D%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84%E8%AF%B4%E6%98%8E)
     - [info信息说明](pika-info%E4%BF%A1%E6%81%AF%E8%AF%B4%E6%98%8E)
     - [部分管理指令说明](pika%E7%9A%84%E4%B8%80%E4%BA%9B%E7%AE%A1%E7%90%86%E5%91%BD%E4%BB%A4%E6%96%B9%E5%BC%8F%E8%AF%B4%E6%98%8E)
-    - [差异化命令](wiki/pika-%E5%B7%AE%E5%BC%82%E5%8C%96%E5%91%BD%E4%BB%A4)
+    - [差异化命令](pika-%E5%B7%AE%E5%BC%82%E5%8C%96%E5%91%BD%E4%BB%A4)
     - [Pika双主](wiki/Pika双主文档)
     - [Pika订阅](wiki/Pub-Sub使用)
     - [配合sentinel(哨兵)实现pika自动容灾](%E9%85%8D%E5%90%88sentinel(%E5%93%A8%E5%85%B5)%E5%AE%9E%E7%8E%B0pika%E8%87%AA%E5%8A%A8%E5%AE%B9%E7%81%BE)
