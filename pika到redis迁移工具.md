@@ -1,21 +1,26 @@
 ## 名称：
-pika_to_redis
+pika_port
 
 ## 位置：
-pika/tools/pika_to_redis
+[/pika-tools/pika_port](https://github.com/Axlgrep/pika-tools/tree/master/pika_port)
 
 ## 目的：
-离线迁移pika数据到redis
+将Pika里面的数据实时迁移到Redis
 
 ## 背景：
-Pika兼容Redis协议，所以任何使用于Redis的迁移工具同样也适用于Pika，Redis-cli本身提供了一个pipe参数来完成Pika到Redis
-- 迁移过程中，读取db文件
-- 错误输出
-- 线程并行方式代替串行方式，提高迁移效率
-
+之前有一个pika_to_redis的工具只支持离线将Pika的DB中的数据迁移到Redis, 这个工具可以直接伪装成一个Pika的从库，将从主库同步过来的数据转发给Redis
 
 
 ## 实现：
+### trysync线程
+1. 尝试与主库建立同步关系  
+2. 如果需要全同步，则在接收到master的db之后，启动migrator和sender线程将db里面的数据发送给Redis  
+3. 启动Slaveping线程定期给主库发送心跳，完成建立主从关系
+
+### binlog_receiver线程
+1. 接收主库发送过来的binlog并且将其解析成redis命令
+2. 将redis命令转发给Redis
+
 ### migrator线程
 1. 扫描不同数据类型的分库
 2. 将key进行解析成响应数据redis指令
@@ -27,10 +32,28 @@ Pika兼容Redis协议，所以任何使用于Redis的迁移工具同样也适用
 
 ## 使用：
 ```
-Usage: ./pika_to_redis db_path ip port thread_number [password]
-$ ./pika_to_redis ~/db 127.0.0.1 6379 20 123456
-
+Usage: 
+       pika_port [-h] [-t local_ip -p local_port -i master_ip -o master_port
+                  -m forward_ip -n forward_port -x forward_thread_num -y forward_passwd]
+                  -f filenum -s offset -w password -r rsync_dump_path  -l log_path
+        -h     -- show this help
+        -t     -- local host ip(OPTIONAL default: 127.0.0.1)
+        -p     -- local port(OPTIONAL)
+        -i     -- master ip(OPTIONAL default: 127.0.0.1)
+        -o     -- master port(REQUIRED)
+        -m     -- forward ip(OPTIONAL default: 127.0.0.1)
+        -n     -- forward port(REQUIRED)
+        -x     -- forward thread num(OPTIONAL default: 1)
+        -y     -- forward password(OPTIONAL)
+        -f     -- binlog filenum(OPTIONAL default: local offset)
+        -s     -- binlog offset(OPTIONAL default: local offset)
+        -w     -- password for master(OPTIONAL)
+        -r     -- rsync dump data path(OPTIONAL default: ./rsync_dump)
+        -l     -- local log path(OPTIONAL default: ./log)
+        -b     -- max batch number when port rsync dump data (OPTIONAL default: 512)
+        -d     -- daemonize(OPTIONAL)
+  example: ./pika_port -t 127.0.0.1 -p 12345 -i 127.0.0.1 -o 9221 -m 127.0.0.1 -n 6379 -x 7 -f 0 -s 0 -w abc -l ./log -r ./rsync_dump -b 512 -d
 ```
 
 ## 地址：
-- 代码：https://github.com/Qihoo360/pika/tree/master/tools/pika_to_redis
+* 代码：[https://github.com/Axlgrep/pika-tools/tree/master/pika_port](https://github.com/Axlgrep/pika-tools/tree/master/pika_port)
