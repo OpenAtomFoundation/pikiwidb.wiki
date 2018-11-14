@@ -57,4 +57,4 @@ Usage:
 
 ## 地址：
 * 适用于Pika3.0+的工具代码：[https://github.com/Axlgrep/pika-tools/tree/master/pika_port](https://github.com/Axlgrep/pika-tools/tree/master/pika_port)
-* 适用于Pika2.3.4 ~ 2.3.6的工具代码：[https://github.com/divebomb/pika/tree/master/tools/pika_port]（https://github.com/divebomb/pika/tree/master/tools/pika_port）
+* 适用于Pika2.3.4 ~ 2.3.6的工具代码：[https://github.com/divebomb/pika/tree/master/tools/pika_port](https://github.com/divebomb/pika/tree/master/tools/pika_port)
