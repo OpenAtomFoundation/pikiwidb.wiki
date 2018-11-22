@@ -2,7 +2,7 @@
 pika_port
 
 ## 项目作者：
-[alexstocks](https://github.com/alexstocks)
+[AlexstockS](https://github.com/alexstocks)
 
 ## 项目地址：
 * 适用于Pika3.0+的工具代码：
