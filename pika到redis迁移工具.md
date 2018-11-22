@@ -8,7 +8,7 @@ pika_port
 将Pika里面的数据实时迁移到Redis
 
 ## 背景：
-之前有一个pika_to_redis的工具只支持离线将Pika的DB中的数据迁移到Redis, 这个工具可以直接伪装成一个Pika的从库，将从主库同步过来的数据转发给Redis
+之前有一个pika_to_redis的工具只支持离线将Pika的DB中的数据迁移到Redis, 这个工具可以直接伪装成一个Pika的从库，将从主库同步过来的数据转发给Redis，并支持增量同步
 
 
 ## 实现：
