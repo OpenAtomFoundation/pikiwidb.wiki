@@ -1,12 +1,15 @@
 ## 项目名称：
 pika_port
 
+## 项目作者：
+alexstocks
+
 ## 项目地址：
-* 适用于Pika3.0+的工具代码：[https://github.com/Axlgrep/pika-tools/tree/master/pika_port](https://github.com/Axlgrep/pika-tools/tree/master/pika_port)
+* 适用于Pika3.0+的工具代码：[https://github.com/ipixiu/pika-tools/tree/master/pika_port](https://github.com/ipixiu/pika-tools/tree/master/pika_port)
 * 适用于Pika2.3.4 ~ 2.3.6的工具代码：[https://github.com/divebomb/pika/tree/master/tools/pika_port](https://github.com/divebomb/pika/tree/master/tools/pika_port)
 
 ## 功能：
-将Pika里面的数据实时迁移到Redis（支持全量、增量同步）
+将Pika中的数据在线迁移到Redis（支持全量、增量同步）
 
 ## 开发背景：
 之前Pika项目官方提供的pika_to_redis工具仅支持离线将Pika的DB中的数据迁移到Redis, 且无法增量同步，该工具可以直接伪装为一个Pika的从库，将主库数据通过同步获取并转发给Redis，同时并支持增量同步
