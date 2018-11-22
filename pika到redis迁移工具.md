@@ -1,14 +1,15 @@
-## 名称：
+## 项目名称：
 pika_port
 
-## 位置：
-[/pika-tools/pika_port](https://github.com/Axlgrep/pika-tools/tree/master/pika_port)
+## 项目地址：
+* 适用于Pika3.0+的工具代码：[https://github.com/Axlgrep/pika-tools/tree/master/pika_port](https://github.com/Axlgrep/pika-tools/tree/master/pika_port)
+* 适用于Pika2.3.4 ~ 2.3.6的工具代码：[https://github.com/divebomb/pika/tree/master/tools/pika_port](https://github.com/divebomb/pika/tree/master/tools/pika_port)
 
-## 目的：
-将Pika里面的数据实时迁移到Redis
+## 功能：
+将Pika里面的数据实时迁移到Redis（支持全量、增量同步）
 
-## 背景：
-之前有一个pika_to_redis的工具只支持离线将Pika的DB中的数据迁移到Redis, 这个工具可以直接伪装成一个Pika的从库，将从主库同步过来的数据转发给Redis，并支持增量同步
+## 开发背景：
+之前Pika项目官方提供的pika_to_redis工具仅支持离线将Pika的DB中的数据迁移到Redis, 且无法增量同步，该工具可以直接伪装为一个Pika的从库，将主库数据通过同步获取并转发给Redis，同时并支持增量同步
 
 
 ## 实现：
@@ -30,7 +31,7 @@ pika_port
 1. 从发送buf中读取数据，以非阻塞方式向redis发送数据
 2. 接收redis返回的结果并解析，如果出现错误则显示错误结果
 
-## 使用：
+## 使用帮助：
 ```
 Usage: 
        pika_port [-h] [-t local_ip -p local_port -i master_ip -o master_port
@@ -55,6 +56,3 @@ Usage:
   example: ./pika_port -t 127.0.0.1 -p 12345 -i 127.0.0.1 -o 9221 -m 127.0.0.1 -n 6379 -x 7 -f 0 -s 0 -w abc -l ./log -r ./rsync_dump -b 512 -d
 ```
 
-## 地址：
-* 适用于Pika3.0+的工具代码：[https://github.com/Axlgrep/pika-tools/tree/master/pika_port](https://github.com/Axlgrep/pika-tools/tree/master/pika_port)
-* 适用于Pika2.3.4 ~ 2.3.6的工具代码：[https://github.com/divebomb/pika/tree/master/tools/pika_port](https://github.com/divebomb/pika/tree/master/tools/pika_port)
