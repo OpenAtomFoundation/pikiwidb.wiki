@@ -95,11 +95,8 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 |接口|GEOADD|GEODIST|GEOHASH|GEOPOS|GEORADIUS|GEORADIUSBYMEMBER|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|x|x|x|x|x|x|
+|状态|o|o|o|o|o|o|
 
-**备注：**
-
-* Pika3.0暂时将GEO相关功能关闭，后续考虑重新开放
 
 ## Pub/Sub
 
