@@ -7,6 +7,9 @@ pika_port
 ## 项目地址：
 [https://github.com/ipixiu/pika-tools](https://github.com/ipixiu/pika-tools)
 
+## 二进制包：
+[https://github.com/ipixiu/pika-port-bin](https://github.com/ipixiu/pika-port-bin)
+
 ## 功能：
 将Pika中的数据在线迁移到Redis（支持全量、增量同步）
 
