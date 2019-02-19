@@ -22,7 +22,7 @@ pika的性能和IO性能息息相关，我们不建议在机械盘上部署耗�
 
 **pika最佳实践之五：**
 
-`root-connection-num`参数非常有用，意为“允许通过127.0.0.1登录pika的连接数”，它与最大连接数配置项`maxclients`独立，`maxclients`的用尽并不会影响`root-connection-num`，因此在发生异常`maxclients`被用尽的场景中，管理员仍然可以登录pika所在服务器并通过127.0.0.1来登入pika处理问题，避免了`maxclients`耗尽无法登录处理的尴尬阿局面
+`root-connection-num`参数非常有用，意为“允许通过127.0.0.1登录pika的连接数”，它与最大连接数配置项`maxclients`独立，`maxclients`的用尽并不会影响`root-connection-num`，因此在发生异常`maxclients`被用尽的场景中，管理员仍然可以登录pika所在服务器并通过127.0.0.1来登入pika处理问题，避免了`maxclients`耗尽无法登录处理的尴尬局面
 
 **pika最佳实践之六：**
 
