@@ -17,6 +17,7 @@
 - [Pika订阅](wiki/Pub-Sub使用)
 - [配合sentinel(哨兵)实现pika自动容灾](%E9%85%8D%E5%90%88sentinel(%E5%93%A8%E5%85%B5)%E5%AE%9E%E7%8E%B0pika%E8%87%AA%E5%8A%A8%E5%AE%B9%E7%81%BE)
 - [如何升级到Pika3.0](%E5%A6%82%E4%BD%95%E5%8D%87%E7%BA%A7%E5%88%B0Pika3.0)
+- [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
 
 ##  设计与实现
 - [整体架构](wiki/pika-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84)
