@@ -123,4 +123,5 @@ pika和Redis一样支持慢日志功能并可通过`slowlog`命令查看，但�
 
 pika没有提供Redis的命令改名（`rename-command`）功能，因为部分命令的改名会造成一些工具、中间件的工作异常（例如将config改名后哨兵会无法工作），因此pika额外增加了`userpass`、`userblacklist`来解决这一问题。`userpass`对应`requirepass`，使用`userpass`登录的用户会受到`userblacklist`的限制，它们无法执行配置在`userblacklist`中的命令，而`requirepass`则不受影响，可以简单的将通过`requirepass`登录pika的用户理解为“超级用户”，将通过`userpass`登录pika的用户理解为“普通用户”，我们非常建议pika运维将`userpass`提供给业务用于代码访问并在`userblacklist`增加例如`slaveof`,`config`,`shutdown`,`bgsave`,`dumpoff`,`client`,`keys`等管理类、风险性命令来避免误操作造成的故障
 
+---
 _不断更新_
