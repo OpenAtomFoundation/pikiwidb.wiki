@@ -66,7 +66,7 @@ pika的全量同步是通过rsync来进行的，因此我们提供了rsync的传
 
 **pika最佳实践之十六：**
 
-如果发现pika有数据但`info keyspace`的显示均为0，这是因为pika并没有像Redis对key的数量做实时统计并展示，pika中key的统计需要人工触发，执行`info keyspace 1`，注意执行`info keyspace`是不会触发统计的，没有带上最后的参数`1`将会仅仅展示上一次的统计结果，key的统计是需要时间的，执行状态可以通过`info stats`中的`is_scaning_keyspace`进行查看，该项值为`yes`表明统计正在进行，为`no`时表明没有正在进行的统计/上一次统计已结束，在统计执行完毕前`info keyspace`不会更新，`info keyspace`的数据是存放在内存里的，重启将清零
+如果发现pika有数据但`info keyspace`的显示均为0，这是因为pika并没有像Redis对key的数量做实时统计并展示，pika中key的统计需要人工触发，执行`info keyspace 1`，注意执行`info keyspace`是不会触发统计的，没有带上最后的参数`1`将会仅仅展示上一次的统计结果，key的统计是需要时间的(这是一个异步的操作)，执行状态可以通过`info stats`中的`is_scaning_keyspace`进行查看，该项值为`yes`表明统计正在进行，为`no`时表明没有正在进行的统计/上一次统计已结束，在统计执行完毕前`info keyspace`不会更新，`info keyspace`的数据是存放在内存里的，重启将清零
 
 **pika最佳实践之十七：**
 
