@@ -125,7 +125,17 @@ pika没有提供Redis的命令改名（`rename-command`）功能，因为部分�
 
 **pika最佳实践之三十：**
 
-Pika在3.0.7版本对网络库进行了改造，原先网络通信以及数据查询插入操作都在配置文件中thread-num对应的线程中执行，改造过后网络通信还是在thread-num对应线程中执行，而数据写入和删除操作由配置文件中thread-pool-size控制的线程池中执行，用户可以根据自己的场景对这两个参数进行调整，如果客户端执行的是一些比较重的操作，可以适量将thread-pool-size调大，一般情况下我们建议thread-pool-size = 2 * thread-num
+Pika在3.0.7版本对网络库进行了改造，原先网络通信以及数据查询插入操作都在配置文件中`thread-num`对应的线程中执行，改造过后网络通信还是在`thread-num`对应线程中执行，而数据写入和删除操作由配置文件中`thread-pool-size`控制的线程池中执行，用户可以根据自己的场景对这两个参数进行调整，如果客户端执行的是一些比较重的操作，可以适量将`thread-pool-size`调大，一般情况下我们建议`thread-pool-size = 2 * thread-num`
+
+**pika最佳实践之三十一：**
+
+Pika从3.0.5开始提供了更细致的compact策略，该策略允许对key的操作进行监控并在达到设置阈值的时候对改key进行compact，这个功能仅对hash，set，zset，list四个含有field的数据结构生效，对应的参数为:
+* `max-cache-statistic-keys`        设置受监控key的数量，例如1000000（监控100万个key）
+* `small-compaction-threshold`      设置操作阈值（该key中有多少个field被修改或该key中的filed被修改超多多少次），例如500
+该功能特别适合（包括并不限于）以下或类似的使用场景，它能够将这些场中的无效数据及时的清除确保性能的持续稳定：
+1. 大量hash结构数据，频繁的修改、新增、删除对应key中的数据
+1. 大量list结构，以类似队列的方式使用pika
+1. 经常需要对多数据结构类型的key直接删除然后复用
 
 ---
 _不断更新_
