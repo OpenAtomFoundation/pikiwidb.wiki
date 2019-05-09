@@ -11,30 +11,30 @@ pika_port
 [https://github.com/ipixiu/pika-port-bin](https://github.com/ipixiu/pika-port-bin)
 
 ## 功能：
-将Pika中的数据在线迁移到Redis（支持全量、增量同步）
+将Pika中的数据在线迁移到Pika、Redis（支持全量、增量同步）
 
 ## 开发背景：
-之前Pika项目官方提供的pika_to_redis工具仅支持离线将Pika的DB中的数据迁移到Redis, 且无法增量同步，该工具可以直接伪装为一个Pika的从库，将主库数据通过同步获取并转发给Redis，同时并支持增量同步
+之前Pika项目官方提供的pika_to_redis工具仅支持离线将Pika的DB中的数据迁移到Pika、Redis, 且无法增量同步，该工具可以直接伪装为一个Pika的从库，将主库数据通过同步获取并转发给Pika、Redis，同时并支持增量同步
 
 
 ## 实现：
 ### trysync线程
 1. 尝试与主库建立同步关系  
-2. 如果需要全同步，则在接收到master的db之后，启动migrator和sender线程将db里面的数据发送给Redis  
+2. 如果需要全同步，则在接收到master的db之后，启动migrator和sender线程将db里面的数据发送给Pika、Redis  
 3. 启动Slaveping线程定期给主库发送心跳，完成建立主从关系
 
 ### binlog_receiver线程
 1. 接收主库发送过来的binlog并且将其解析成redis命令
-2. 将redis命令转发给Redis
+2. 将redis命令转发给Pika、Redis
 
 ### migrator线程
 1. 扫描不同数据类型的分库
-2. 将key进行解析成响应数据redis指令
+2. 将key进行解析成响应数据Pika、redis指令
 3. 将解析好的redis指令加载到sender的发送buf中
 
 ### sender线程
-1. 从发送buf中读取数据，以非阻塞方式向redis发送数据
-2. 接收redis返回的结果并解析，如果出现错误则显示错误结果
+1. 从发送buf中读取数据，以非阻塞方式向Pika、redis发送数据
+2. 接收Pika、redis返回的结果并解析，如果出现错误则显示错误结果
 
 ## 使用帮助：
 ```
