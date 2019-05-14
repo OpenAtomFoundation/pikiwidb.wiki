@@ -80,7 +80,7 @@
 
 **保留:**
 
-`flushdb [string/hash/set/zset/lig]`:删除某个db中的某个数据结构
+`flushdb [string/hash/set/zset/list]`:删除某个db中的某个数据结构
 
 **新增:**
 
