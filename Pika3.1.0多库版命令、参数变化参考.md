@@ -26,9 +26,9 @@
 
 **新增：**
 
-`compact db0`:仅对db0的所有数据结构进行compact
+`compact db0 all`:仅对db0的所有数据结构进行compact
 
-`compact db0,db2`:对db0及db2的所有数据结构进行compact
+`compact db0,db2 all`:对db0及db2的所有数据结构进行compact
 
 `compact db1 string`:仅对db1的string数据结构进行compact
 
