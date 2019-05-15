@@ -8,9 +8,9 @@
 
 **新增：**
 
-`info keyspace db0 [0|1]`:统计、展示db0的key信息
+`info keyspace [0|1] db0`:统计、展示db0的key信息
 
-`info keyspace db0,db2 [0|1]`:统计、展示db0和db2的key信息
+`info keyspace [0|1] db0,db2`:统计、展示db0和db2的key信息
 
 注意：db-name仅允许使用`db[0-7]`来表示，多个db-name使用`逗号`隔开
 
