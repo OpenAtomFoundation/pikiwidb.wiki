@@ -22,7 +22,7 @@
 
 `compact`:对所有db进行compact
 
-`compact [string/hash/set/zset/list]`:对所有db的某个数据结构进行compact
+`compact [string/hash/set/zset/list/all]`:对所有db的某个数据结构、所有数据结构进行compact
 
 **新增：**
 
