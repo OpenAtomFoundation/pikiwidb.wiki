@@ -48,7 +48,10 @@ timeout      	        |o|	o
 userblacklist	        |o|	o
 userpass	        |o|	o
 write-buffer-size	|o|	x
-databases               |o(<3.1.0)|x     
+databases               |o(<3.1.0)|x  
+max-cache-statistic-keys |o<(3.0.6)|o(<3.0.6)
+small-compaction-threshold |o<(3.0.6)|o(<3.0.6)
+
 
 
 ### purgelogsto [write2file-name]
