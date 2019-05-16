@@ -51,6 +51,16 @@ write-buffer-size	|o|	x
 max-cache-statistic-keys |o(<3.0.6)|o(<3.0.6)
 small-compaction-threshold |o(<3.0.6)|o(<3.0.6)
 databases               |o(<3.1.0)|x  
+write-binlog            |o|     o
+thread-pool-size        |o|     x
+slowlog-max-len         |o|     o
+share-block-cache       |o|     x
+optimize-filters-for-hits  |o|  x
+level-compaction-dynamic-level-bytes  |o|  x
+cache-index-and-filter-blocks |o|  x
+block-size              |o|     x
+block-cache             |o|     x
+
 
 
 
