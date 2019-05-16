@@ -60,10 +60,7 @@ purgelogsto为pika原创命令, 功能为手动清理日志, 类似mysql的purge
 pika原创命令, 功能为杀死当前所有链接（不包括同步进程但包含自己）
 
 ### 慢日志(slowlog)
-与redis不同, pika的慢日志存放在error log中并无条数限制, 方便分析
-
-### readonly [on | off ]
-pika将readonly配置从config set命令中独立出来变为独立命令, 不同的是pika的readpnly对主库同样有效
+与redis不同, pika的慢日志不仅存放内存中允许通过slow log命令查看，同时也允许存放在error log中并无条数限制方便接分析，但需要打开slowlog-write-errorlog参数
 
 ### bgsave
 类似redis的bgsave, 先生成一个快照, 然后再将快照数据进行备份, 备份文件存放在dump目录下
