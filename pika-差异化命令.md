@@ -47,6 +47,7 @@ timeout      	        |o|	o
 userblacklist	        |o|	o
 userpass	        |o|	o
 write-buffer-size	|o|	x
+databases               |o(<3.1.0)|x     
 
 
 ### purgelogsto [write2file-name]
