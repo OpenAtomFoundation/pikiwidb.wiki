@@ -1,9 +1,9 @@
 # 迁移工具介绍
 ## manifest生成工具
-* 工具路径`./output/tools/manifest_generator`
+* 工具路径`./tools/manifest_generator`
 * 工具作用：用来进行manifest的生成
 ## 增量同步工具
-* 工具路径`./output/tools/pika_port`
+* 工具路径`./tools/pika_port`
 * 用来进行老pika与新pika之间的数据同步
 
 # 升级前准备工作
