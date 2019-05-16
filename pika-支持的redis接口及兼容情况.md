@@ -112,7 +112,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 |接口|INFO|CONFIG|CLIENT|PING|BGSAVE|SHUTDOWN|SELECT|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|!|!|!|o|o|o|!|
+|状态|!|!|o|o|o|o|!|
 
 **备注：**  
 
