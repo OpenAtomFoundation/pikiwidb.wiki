@@ -106,7 +106,7 @@ xxx.qihoo.net:8221> config set *
 bada06.add.zwt.qihoo.net:8221>
 ~~~
 ## compact
-因为pika底层存储引擎是基于rocksdb改造来的，会存在读写和空间放大的问题，除了rocksdb的自动compaction，pika也设置了一个手动compaction的命令，以强制compact整个kespace内的内容
+因为pika底层存储引擎是基于rocksdb改造来的，会存在读写和空间放大的问题，除了rocksdb的自动compaction，pika也设置了一个手动compaction的命令，以强制compact整个kespace内的内容，支持对单个数据结构进行compact，语法为：compact [string/hash/set/zset/list/all]
 
 ~~~
 xxx.qihoo.net:8221> compact
