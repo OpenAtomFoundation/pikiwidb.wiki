@@ -118,11 +118,9 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * info：info支持全部输出，也支持匹配形式的输出，例如可以通过info stats查看状态信息，需要注意的是key space与redis不同，pika对于key space的展示选择了分类型展示而非redis的分库展示（因为pika没有库），pika对于key space的统计是被动的，需要手动触发，然后pika会在后台进行统计，pika的key space统计是精确的。触发方式为执行：keyspace命令即可，然后pika会在后台统计，此时可以使用：keyspace readonly命令来进行查看，readonly参数可以避免反复进行统计，如果当前数据为0，则证明还在统计中；  
 
-* config：当前config仅仅支持个别参数的get、set，不支持rewrite；  
-
 * client：当前client命令支持client list及client kill，client list显示的内容少于redis；  
 
-* select：该命令为摆设，可以执行，会返回成功，但无任何效果;
+* select：该命令在3.1.0版前无任何效果，自3.1.0版开始与Redis一致;
 
 * ping: 该命令仅支持无参数使用，即使用`PING`，客户端返回`PONG`.
 ---
