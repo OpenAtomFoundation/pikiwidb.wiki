@@ -39,6 +39,7 @@ slave-priority	        |o|	o
 slave-read-only	        |o|	o
 slotmigrate	        |o(<3.0.0)|o(<3.0.0)
 slowlog-log-slower-than	|o|	o
+slowlog-write-errorlog  |o(<3.0.2)|o(<3.0.2)
 sync-buffer-size	|o|	x
 sync-thread-num	        |o|	x
 target-file-size-base	|o|	x
