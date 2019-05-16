@@ -4,13 +4,13 @@
 
 **保留**：
 
-`info keyspace [1|0]`:统计、展示所有db的key信息
+`info keyspace [1|0]`:触发统计并展示、仅展示所有db的key信息
 
 **新增：**
 
-`info keyspace [0|1] db0`:统计、展示db0的key信息
+`info keyspace [1|0] db0`:触发统计并展示、仅展示db0的key信息
 
-`info keyspace [0|1] db0,db2`:统计、展示db0和db2的key信息
+`info keyspace [1|0] db0,db2`:触发统计并展示、仅展示db0和db2的key信息
 
 注意：db-name仅允许使用`db[0-7]`来表示，多个db-name使用`逗号`隔开
 
