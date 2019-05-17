@@ -7,7 +7,7 @@
 * 工具作用：用来进行pika3.0与新pika3.1之间的数据同步
 
 # 说明
-1. 为了提高pika的单机性能，由于Pika3.1.0实现了redis的多库模式，底层存储db以及log的目录发生了一些变化，如果老版本pika的db路径是`/data/pika9221/db`，那么单db数据都会存在这个目录下面，但是由于我们目前支持了多db，目录层级比原先多了一层，所以迁移的时候我们需要手动将原先单db的数据挪到`/data/pika9221/db/db0`当中
+1. 为了提高pika的单机性能，Pika3.1.0实现了redis的多库模式，正是因为如此底层存储db以及log的目录发生了一些变化，如果老版本pika的db路径是`/data/pika9221/db`，那么单db数据都会存在这个目录下面，但是由于我们目前支持了多db，目录层级比原先多了一层，所以迁移的时候我们需要手动将原先单db的数据挪到`/data/pika9221/db/db0`当中
 2. 为了提高多DB的同步效率，在新版本Pika中我们使用PB协议进行实例间通信，这意味着新版本的Pika不能直接与老版本的Pika直接建立主从，所以我们需要[pika_port](https%3a%2f%2fgithub.com%2fQihoo360%2fpika%2fwiki%2fpika%e5%88%b0pika%e3%80%81redis%e8%bf%81%e7%a7%bb%e5%b7%a5%e5%85%b7)将老版本Pika的数据增量同步到新版本Pika上
 
 # 升级步骤
