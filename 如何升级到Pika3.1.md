@@ -5,19 +5,42 @@
 ## 增量同步工具
 * 工具路径`./tools/pika_port`
 * 工具作用：用来进行pika3.0与新pika3.1之间的数据同步
-* [pika_port](https%3a%2f%2fgithub.com%2fQihoo360%2fpika%2fwiki%2fpika%e5%88%b0pika%e3%80%81redis%e8%bf%81%e7%a7%bb%e5%b7%a5%e5%85%b7)
 
-# 升级前准备工作
-* 为了提高pika的单机性能，新版的pika 3.1.0 像redis支持真正的多库模式，底层的存储方式和目录结构发生了较大变化，并且为了加强同步效率，pika同步使用了pb协议，所以新版pika3.1.0无法与之前版本pika直接建立主从同步，但是我们上面提供了两个工具可以对pika进行动态的升级，第一个准备工作就需要我们确认这两个工具可用
-* 我们需要一份pika3.0.x 版本的dump数据。如果你的版本在3.0之前，请参照之前升级wiki将pika升级到3.0在升级到3.1
+# 说明
+1. 为了提高pika的单机性能，由于Pika3.1.0实现了redis的多库模式，底层存储db以及log的目录发生了一些变化，如果老版本pika的db路径是`/data/pika9221/db`，那么单db数据都会存在这个目录下面，但是由于我们目前支持了多db，目录层级比原先多了一层，所以迁移的时候我们需要手动将原先单db的数据挪到`/data/pika9221/db/db0`当中
+2. 为了提高多DB的同步效率，在新版本Pika中我们使用PB协议进行实例间通信，这意味着新版本的Pika不能直接与老版本的Pika直接建立主从，所以我们需要[pika_port](https%3a%2f%2fgithub.com%2fQihoo360%2fpika%2fwiki%2fpika%e5%88%b0pika%e3%80%81redis%e8%bf%81%e7%a7%bb%e5%b7%a5%e5%85%b7)将老版本Pika的数据增量同步到新版本Pika上
 
 # 升级步骤
-1. 首先我们在选定的新的部署pika的机器，将之前准备的dump目录拷过来，放在$db-path下一级目录db0下面
-2. 然后使用manifest_generator工具，生成manifest文件，这样可以让新的pika产生和老的pika一样的binlog偏移量，需要指定$db-path/db0目录和$log-path/log_db0目录（相当于把老版的db和log合并到了新版的db0里面）
-3. 这时候我们需要添加如下配置，就可以启用新版pika多db的特性。databases表示启动之后开启几个db，默认1个，最多8个 `instance-mode : classic`  `databases : 8 `
-4. 这时候我们可以启动新的pika3.1.0，然后启动pika_port工具进行增量的主从同步；pika_port工具使用dump目录下的info文件里记录的ip port和file offset 当作源进行同步，目的是新pika3.1.0
-5. 在pika_port工具启动之后，我们在info文件里面记录的pika上面使用info replication 打印出的数据里会发现新增了一条从库信息，他是pika_port工具模仿slave行为与源库进行交互，同时可以通过lag查看他的延迟
-6. 当我们pika3.1进行增量同步的时候，可以对pika3.1进行添加从库操作，这样的话等到从库都同步完成之后，我们在源库上查看lag如果为0 或者是很小的时候我们可以将整个集群进行替换，把原来的集群替换掉，把新集群上线
+1. 根据自己的场景配置新版本Pika的配置文件(databases项用于指定开启几个db)
+2. 登录主库执行bgsave操作，然后将dump下来的数据拷贝到新版本pika配置文件中db-path目录的下一级目录db0中
+```
+例子：
+    旧版本Pika dump的路径为：/data/pika_old/dump/20190517/
+    新版本Pika db-path的路径为：/data/pika_new/db/
+    那么我们执行： cp -r /data/pika_old/dump/20190517/ /data/pika_new/db/db0/
+```
+3. 使用manifest_generator工具，在新版本pika配置log目录的下一级目录log_db0中生成manifest文件，这样可以让新的pika产生和老的pika一样的binlog偏移量，需要指定db-path/db0目录和$log-path/log_db0目录（相当于把老版的db和log合并到了新版的db0里面)
+```
+例子：
+    新版本Pika db-path的路径为： /data/pika_new/db/
+    新版本Pika log-path的路径为：/data/pika_new/log/
+    那么我们执行： ./manifest_generator -d /data/pika_new/db/db0 -l /data/pika_new/log/log_db0
+```
+4. 用v3.1.0版本的的二进制和对应的配置文件启动Pika，使用info log查看db0的binlog偏移量filennm和offset
+5. 使用Pika-port工具将旧版Pika的数据增量同步到新版本Pika上面来
+```
+例子：
+    旧版本Pika的ip为：192.168.1.1，端口为：9221
+    新版本Pika的ip为：192.168.1.2，端口为：9222
+    执行pika_port工具机器的本地ip为：192.168.1.3, 打算使用的端口为：9223
+    获取的filenum为：100，获取的offset为：999
+
+  那么我们执行：./pika_port -t 192.168.1.33 -p 9223 -i 192.168.1.1 -o 9221 -m 192.168.1.2 -n 9222 -f 100 -s 192.168.1.2 -e
+```
+6. 在使用pika-port进行同步的过程中我们可以登录主库执行`info replication`打印出的数据里会发现新增了一条从库信息，他是pika_port工具模仿slave行为与源库进行交互，同时可以通过lag查看他的延迟
+
+7. 当我们pika3.1进行增量同步的时候，可以对pika3.1进行添加从库操作，这样的话等到从库都同步完成之后，我们在源库上查看lag如果为0 或者是很小的时候我们可以将整个集群进行替换，把原来的集群替换掉，把新集群上线
+
 
 # 注意事项
 1. 当我们在拷贝dump目录的时候，最好先mv改名字，然后在进行远程同步，这可以防止dump目录在拷贝的时候覆盖而造成数据不一致的结果
