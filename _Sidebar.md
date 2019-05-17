@@ -17,8 +17,8 @@
     - [Pika双主](wiki/Pika双主文档)
     - [Pika订阅](wiki/Pub-Sub使用)
     - [配合sentinel(哨兵)实现pika自动容灾](%E9%85%8D%E5%90%88sentinel(%E5%93%A8%E5%85%B5)%E5%AE%9E%E7%8E%B0pika%E8%87%AA%E5%8A%A8%E5%AE%B9%E7%81%BE)
-    - [如何升级到Pika3.1](%2f%e5%a6%82%e4%bd%95%e5%8d%87%e7%ba%a7%e5%88%b0Pika3.1)
     - [如何升级到Pika3.0](%E5%A6%82%E4%BD%95%E5%8D%87%E7%BA%A7%E5%88%B0Pika3.0)
+    - [如何升级到Pika3.1](%2f%e5%a6%82%e4%bd%95%e5%8d%87%e7%ba%a7%e5%88%b0Pika3.1)
     - [Pika3.1.0多库版命令、参数变化参考](https://github.com/Qihoo360/pika/wiki/pika3.1.0%E5%A4%9A%E5%BA%93%E7%89%88%E5%91%BD%E4%BB%A4%E3%80%81%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E5%8F%82%E8%80%83)
     - [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
 
