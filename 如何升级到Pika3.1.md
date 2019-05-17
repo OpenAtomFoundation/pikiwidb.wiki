@@ -50,5 +50,5 @@
 5. pika_port会模仿slave与源库交互，所以他会进行trysync，当他请求的点位在源库过期的时候，就会触发全同步，会自动的使用-r 这个参数记录的目录来存放rsync全量同步的数据，如果不想让他自动的进行全同步，可以使用-e参数，当进行全同步的时候会返回-1，但是这时候rsync还是再继续，需要kill 本地的rsync进程，源库才会终止全量同步
 6. pika_port进行增量同步是持续性的，不会断的，这个时候可以在源库上使用 info replication 查看slave的lag来确定延迟
 7. pika_port工具支持多线程应用，根据key hash，如果是同一个key会hash到一个线程上去回放，可以保证同一个key的顺序
-8. 如果我们需要在pika3.1后面挂载从库的或者是在拷贝dump目录的时候，也需要把对应实例的`expire-logs-nums`调大一点，保证在期间binlog不被删掉
+8. 在数据量比较大的情况下，使用拷贝dump目录可能花费的时间比较久，导致主库当时dump时对应的位置的binlog会被清除掉（或者pika3.1新增从库的时候也需要注意），导致最后无法进行增量同步，所以在升级之前要将原先的主库的binlog生命周期设置得长一些(修改expire-logs-days和expire-logs-nums配置项)
 9. 如果我们不用manifest_generator 生成manifest文件也是可以的，但是这个时候启动的pika3.1实例的点位是 0 0 ，如果后续在pika3.1后面挂载从库的话，需要在从库上执行`slaveof IP PORT force`命令，否则的话从库可能会出现少数据的情况
