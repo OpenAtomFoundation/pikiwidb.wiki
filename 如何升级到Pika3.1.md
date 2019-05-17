@@ -26,7 +26,7 @@
     新版本Pika log-path的路径为：/data/pika_new/log/
     那么我们执行： ./manifest_generator -d /data/pika_new/db/db0 -l /data/pika_new/log/log_db0
 ```
-4. 用v3.1.0版本的的二进制和对应的配置文件启动Pika，使用info log查看db0的binlog偏移量filennm和offset
+4. 用v3.1.0版本的的二进制和对应的配置文件启动Pika，使用info log查看db0的binlog偏移量filenum和offset
 5. 使用Pika-port工具将旧版Pika的数据增量同步到新版本Pika上面来
 ```
 例子：
