@@ -4,7 +4,8 @@
 * 工具作用：用来进行manifest的生成
 ## 增量同步工具
 * 工具路径`./tools/pika_port`
-* 用来进行pika3.0与新pika3.1之间的数据同步
+* 工具作用：用来进行pika3.0与新pika3.1之间的数据同步
+* [pika_port](https%3a%2f%2fgithub.com%2fQihoo360%2fpika%2fwiki%2fpika%e5%88%b0pika%e3%80%81redis%e8%bf%81%e7%a7%bb%e5%b7%a5%e5%85%b7)
 
 # 升级前准备工作
 * 为了提高pika的单机性能，新版的pika 3.1.0 像redis支持真正的多库模式，底层的存储方式和目录结构发生了较大变化，并且为了加强同步效率，pika同步使用了pb协议，所以新版pika3.1.0无法与之前版本pika直接建立主从同步，但是我们上面提供了两个工具可以对pika进行动态的升级，第一个准备工作就需要我们确认这两个工具可用
@@ -12,7 +13,7 @@
 
 # 升级步骤
 1. 首先我们在选定的新的部署pika的机器，将之前准备的dump目录拷过来，放在$db-path下一级目录db0下面
-2. 然后使用manifest_generator工具，生成manifest文件，这样可以让新的pika产生和老的pika一样的binlog偏移量，需要指定$db-path/db0目录和$log-path/db0目录（相当于把老版的db和log合并到了新版的db0里面）
+2. 然后使用manifest_generator工具，生成manifest文件，这样可以让新的pika产生和老的pika一样的binlog偏移量，需要指定$db-path/db0目录和$log-path/log_db0目录（相当于把老版的db和log合并到了新版的db0里面）
 3. 这时候我们需要添加如下配置，就可以启用新版pika多db的特性。databases表示启动之后开启几个db，默认1个，最多8个 `instance-mode : classic`  `databases : 8 `
 4. 这时候我们可以启动新的pika3.1.0，然后启动pika_port工具进行增量的主从同步；pika_port工具使用dump目录下的info文件里记录的ip port和file offset 当作源进行同步，目的是新pika3.1.0
 5. 在pika_port工具启动之后，我们在info文件里面记录的pika上面使用info replication 打印出的数据里会发现新增了一条从库信息，他是pika_port工具模仿slave行为与源库进行交互，同时可以通过lag查看他的延迟
