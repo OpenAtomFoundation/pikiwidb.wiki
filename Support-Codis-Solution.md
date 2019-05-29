@@ -24,11 +24,11 @@ pika1 和pika2 属于group1，pika2 是pika1 的全备份，也就是pika2上面
 
 同理 pika3 和pika4 属于 group2。
 
-打算分配0-511slots 给 pika1， 分配512-1024 slots 给 pika2
+打算分配0-511slots 给 pika1， 分配512-1023 slots 给 pika2
 
 1.1，建表
 
-在pika1 上建立table “default” 并建立partition 0-511 每个partition对应一个slot，在pika2 上建立table “default” 并建立partition 512-1024
+在pika1 上建立table “default” 并建立partition 0-511 每个partition对应一个slot，在pika2 上建立table “default” 并建立partition 512-1023
 
 1.2，在codis分配相对应的slot给pika1 pika2
 
