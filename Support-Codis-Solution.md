@@ -22,7 +22,7 @@ pika 兼容codis 方案
 
 pika1 和pika2 属于group1，pika2 是pika1 的全备份，也就是pika2上面的partition全是pika1的slave， codis 发现pika1异常时可以让pika2 slaveof onone 切主到pika2 上
 
-同理 pika2 和pika4 属于 group2。
+同理 pika3 和pika4 属于 group2。
 
 打算分配0-511slots 给 pika1， 分配512-1024 slots 给 pika2
 
