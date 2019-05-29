@@ -24,7 +24,7 @@ pika1 和pika2 属于group1，pika2 是pika1 的全备份，也就是pika2上面
 
 同理 pika3 和pika4 属于 group2。
 
-打算分配0-511slots 给 pika1， 分配512-1023 slots 给 pika2
+打算分配0-511slots 给 group1， 分配512-1023 slots 给 group2
 
 1.1，建表
 
