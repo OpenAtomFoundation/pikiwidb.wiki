@@ -17,9 +17,6 @@ sync-buffer-size : 10
 # Pika日志目录, 用于存放INFO, WARNING, ERROR日志以及用于同步的binlog(write2fine)文件
 log-path : ./log/
 
-# Pika 的log级别, 可配置为[info | warning | error]任何一个级别均记录慢日志, 需要注意的是, pika将慢日志记录在ERROR日志中
-loglevel : info
-
 # Pika数据目录
 db-path : ./db/
 
