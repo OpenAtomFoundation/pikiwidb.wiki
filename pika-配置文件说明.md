@@ -5,6 +5,9 @@ port : 9221
 # pika是多线程的, 该参数能够配置pika的线程数量, 不建议配置值超过部署服务器的CPU核心数量 
 thread-num : 1
 
+# 处理命令用户请求命令线程池的大小
+thread-pool-size : 8
+
 # sync 主从同步时候从库执行主库传递过来命令的线程数量
 sync-thread-num : 6
 
@@ -41,6 +44,12 @@ userpass : userpass
 # 指令黑名单, 能够限制通过userpass登录的用户, 这些用户将不能使用黑名单中的指令, 指令之间使用","隔开, 默认为空
 # 建议将高风险命令配置在该参数中
 userblacklist : FLUSHALL, SHUTDOWN, KEYS, CONFIG
+
+# 分为经典模式和分片模式，经典模式可以支持多db, 分片模式当前正在开发 [classic | sharding]
+instance-mode : classic
+
+# 经典模式下下指定db的数量，使用方式和redis一致
+databases : 1
 
 # Pika的dump文件名称前缀, bgsave后生成的文件将以该前缀命名
 dump-prefix : backup-
