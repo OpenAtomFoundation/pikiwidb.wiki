@@ -92,8 +92,11 @@
 ## 7.`dbslaveof`命令:
 
 `dbslaveof db[0 ~ 7]`: 同步某一个db
+
 `dbslaveof db[0 ~ 7] force`: 全量同步某一个db
+
 `dbslaveof db[0 ~ 7] no one`: 停止同步某一个db
+
 `dbslaveof db[0 ~ 7] filenum offset`: 指定偏移量同步某一个db
 
 注意:该命令需要在两个Pika实例已经建立了主从关系之后才能对单个db的同步状态进行控制
