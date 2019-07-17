@@ -1,6 +1,6 @@
 ### 基本概念
 
-支持关于slot的操作详见 [slots]()
+支持关于slot的操作详见 [slots](https://github.com/Qihoo360/pika/wiki/Pika分片命令)
 
 <br/>
 
@@ -100,7 +100,7 @@ pika配置项
 
     instance-mode : sharding
     # default partition number each table in sharding mode
-    default-partition-num : 4
+    default-slot-num : 4
 
 #### 2，添加slots
 
@@ -113,5 +113,4 @@ pika配置项
 #### 3, 关于迁移
 
 可以用pkcluster slotsslaveof 对slot进行迁移
-
 
