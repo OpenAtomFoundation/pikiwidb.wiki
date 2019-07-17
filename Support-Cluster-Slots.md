@@ -91,3 +91,65 @@ pika1 和pika2 属于group1，pika2 是pika1 的全量备份，也就是pika2上
 ![after](https://whoiami.github.io/public/images/images/after.png)
 
 2.5 用pkcluster slotslaveof no one 1, pkcluster removeslots 1清理pika1 pika2 上的slot1 数据
+
+<br/>
+
+### Pika 兼容twemproxy 方案
+
+#### 1，配置
+
+twemproxy配置
+
+
+     alpha:
+         listen: 127.0.0.1:22121
+         hash: crc32a
+         distribution: modula
+         auto_eject_hosts: true
+         redis: true
+         server_retry_timeout: 2000
+         server_failure_limit: 1
+         servers:
+          - 127.0.0.1:9221:1 server1
+          - 127.0.0.1:9221:1 server2
+          - 127.0.0.1:9222:1 server3
+          - 127.0.0.1:9222:1 server4
+    
+
+twemproxy 参数说明：
+
+hash：crc32a
+
+distribution: modula
+
+twemproxy支持的hash算法非常多，crc32a&modula 是pika目前支持的哈希取模的数据分布方式。为了使twemproxy和pika 哈希取模结果一样需要上述twemproxy配置。
+
+    servers:
+          - 127.0.0.1:9221:1 server1
+          - 127.0.0.1:9221:1 server2
+          - 127.0.0.1:9222:1 server3
+          - 127.0.0.1:9222:1 server4
+
+twemproxy 根据具体的server数量进行哈希，例如server数量是4，哈希取模的结果如果是0，key落到server1上，对于server1 pika1来说对于key还要重新哈希取模，判断这个key是否属于现有的slots。如果pika哈希取模的结果也是0，并且pika1拥有slot 0，那么pika将对该key进行处理。
+
+
+
+pika配置项
+
+    instance-mode : sharding
+    # default partition number each table in sharding mode
+    default-partition-num : 4
+
+#### 2，添加slots
+
+在127.0.0.1:9221（pika1）上执行 pkcluster addslots 0-1
+
+在127.0.0.1:9222（pika2）上执行 pkcluster addslots 2-3
+
+
+
+#### 3, 关于迁移
+
+可以用pkcluster slotslaveof 对slot进行迁移
+
+
