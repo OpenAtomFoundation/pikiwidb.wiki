@@ -1,6 +1,6 @@
 ### 基本概念
 
-支持关于slot的操作详见 [slots](https://github.com/Qihoo360/pika/wiki/Pika分片命令)
+支持关于slot的操作详见 [slot commands](https://github.com/Qihoo360/pika/wiki/Pika分片命令)
 
 <br/>
 
