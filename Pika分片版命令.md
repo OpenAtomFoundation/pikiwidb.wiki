@@ -1,6 +1,11 @@
 ## Pika自版本3.1.1起开始对分片做了一系列支持，在分片模式下我们允许手动添加和删除Partition，并且支持不同Pika实例间Partition级别的同步，同步状态也是按照Partition级别进行展示，为此我们为分片模式添加了一系列的命令.
 
 ### 1.`pkcluster info`命令：
+作用:用于展示Partition的同步信息(包括Binlog偏移量，主从身份等)
+
+`pkcluster info slot`: 查看默认table中所有Partition的同步信息
+
+`pkcluster info slot table0:0`: 查看table0下ID为0的Partition的同步信息
 
 
 ### 1.`pkcluster addslots`命令：
