@@ -1,6 +1,6 @@
 ## Pika自版本3.1.1起开始对分片做了一系列支持，为此我们为分片模式添加了一系列的命令.
 
-在Pika分片版本我们引入了Table的概念，一个Table下面可以有若干个Partition(Partition的数量受配置文件中default-partition-num限制)客户端过来的读写请求会根据Key进行CRC32运算然后模default-partition-num，然后打到对应的Partition上执行.
+在Pika分片版本我们引入了Table的概念，一个Table下面可以有若干个Partition(Partition的数量受配置文件中default-partition-num限制)客户端过来的读写请求会根据Key进行映射，如果该pika负责这个partition，该key会打到对应的Partition上执行.
 
 用分片模式启动，Pika会为我们创建一个默认的Table(名称为db0)，用户可以执行addslots命令向这个Table上增加Partition，Pika会将Table对应的Partition信息记录到db-path目录下的meta文件里.
 
