@@ -6,6 +6,10 @@
 
 ### pika 兼容codis 方案
 
+目前只支持3.2 版本的 [codis](https://github.com/CodisLabs/codis) 
+
+dashboard 的 migration_method 选项需要配置为 "semi-async" （默认配置）
+ 
 #### 1, 初始化拓扑
 
 现有pika实例 pika1, pika3, pika2, pika4
@@ -113,4 +117,3 @@ pika配置项
 #### 3, 关于迁移
 
 可以用pkcluster slotsslaveof 对slot进行迁移
-
