@@ -42,11 +42,14 @@ userpass : userpass
 # 建议将高风险命令配置在该参数中
 userblacklist : FLUSHALL, SHUTDOWN, KEYS, CONFIG
 
-# 分为经典模式和分片模式，经典模式可以支持多db, 分片模式当前正在开发 [classic | sharding]
+# 分为经典模式和分片模式，[classic | sharding]，经典模式中支持多db的配置
 instance-mode : classic
 
 # 经典模式下下指定db的数量，使用方式和redis一致
 databases : 1
+
+# 分片模式下每一个table中默认的slot数量
+default-slot-num：16
 
 # Pika的dump文件名称前缀, bgsave后生成的文件将以该前缀命名
 dump-prefix : backup-
