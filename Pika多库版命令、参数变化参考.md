@@ -56,7 +56,7 @@
 
 **新增:**
 
-`bgsvae db0`:仅备份db0
+`bgsave db0`:仅备份db0
 
 `bgsave db0,db3`:仅备份db0及db3
 
