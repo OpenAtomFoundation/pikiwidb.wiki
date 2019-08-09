@@ -97,7 +97,7 @@ flushd命令允许只清除指定数据结构的所有数据, 如需删除所有
 ### keys [string | hash | set | zset | list ]
 keys命令允许只输出指定数据结构的所有key, 如需输出所有结构的key请不要使用参数
 
-### slveof ip port [write2file-name] [write2file-pos] [force]
+### slaveof ip port [write2file-name] [write2file-pos] [force]
 slaveof命令允许通过指定write2file(binlog)的文件名称及同步位置来实现增量同步, force参数用于触发强行全量同步(适用于主库write2file被清理无法为从库提供增量同步的场景), 全量同步后pika会自动切换至增量同步
 
 ### pkscanrange type key_start key_end [MATCH pattern] [LIMIT limit]
