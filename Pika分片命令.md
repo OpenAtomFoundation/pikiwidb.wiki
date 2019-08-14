@@ -36,7 +36,7 @@
 `pkcluster delslots 0,1,2,3,4`: 在默认的table中删除id为0,1,2,3,4的五个slot
 
 
-### 3.`pkcluster slotsslaveof`命令：
+### 4.`pkcluster slotsslaveof`命令：
 
 作用:用于默认table下某些slot向其他Pika实例对应slot发起同步数据请求或者取消同步请求，指定slot的语法和上面addslots/delslots类似，但是这个命令中还支持使用all，表示默认table下的所有slot
 
@@ -46,6 +46,6 @@
 
 `pkcluster slotsslaveof ip port [0,2,4,6,7,8,9 | all] force` 指定的slot进行全同步
 
-### 4.`slaveof` 命令
+### 5.`slaveof` 命令
 
 等价于 `pkcluster slotsslave ip port all` 命令
