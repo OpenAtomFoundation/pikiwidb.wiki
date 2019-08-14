@@ -45,3 +45,7 @@
 `pkcluster slotsslaveof ip port [0-3,8,9,10,11 | all]` 指定的slot建立主从同步
 
 `pkcluster slotsslaveof ip port [0,2,4,6,7,8,9 | all] force` 指定的slot进行全同步
+
+### 4."slaveof" 命令
+
+等价于 `pkcluster slotsslave ip port all` 命令
