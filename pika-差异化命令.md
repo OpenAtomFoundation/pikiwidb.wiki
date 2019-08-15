@@ -92,7 +92,7 @@ pika原创命令, 功能为杀死当前所有链接（不包括同步进程但�
 立即触发引擎层(rocksdb)对指定数据结构执行全量compact操作, 指定数据结构的全量compact能够通过sst文件的合并消除已删除或过期但未即时清理的数据, 能够在一定程度上降低该结构数据的数据体积, 需要注意的是, 全量compact会消耗一定io资源
 
 ### flushdb [string | hash | set | zset | list ]
-flushd命令允许只清除指定数据结构的所有数据, 如需删除所有数据请使用flushall
+flushdb命令允许只清除指定数据结构的所有数据, 如需删除所有数据请使用flushall
 
 ### keys [string | hash | set | zset | list ]
 keys命令允许只输出指定数据结构的所有key, 如需输出所有结构的key请不要使用参数
