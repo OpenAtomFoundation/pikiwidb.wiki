@@ -49,3 +49,21 @@
 ### 5.`slaveof` 命令
 
 等价于 `pkcluster slotsslave ip port all` 命令
+
+
+
+
+目前分片模式不支持的命令
+
+| —           | —                 | —            |
+| ----------- | ----------------- | ------------ |
+| Msetnx      | Scan              | Keys         |
+| Scanx       | PKScanRange       | PKRScanRange |
+| RPopLPush   | ZUnionstore       | ZInterstore  |
+| SUnion      | SUnionstore       | SInter       |
+| SInterstore | SDiff             | SDiffstore   |
+| SMove       | BitOp             | PfAdd        |
+| PfCount     | PfMerge           | GeoAdd       |
+| GeoPos      | GeoDist           | GeoHash      |
+| GeoRadius   | GeoRadiusByMember |              |
+
