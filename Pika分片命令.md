@@ -52,7 +52,7 @@
 
 
 
-
+## 
 ## 目前分片模式不支持的命令
 
 | —           | —                 | —            |
@@ -67,3 +67,10 @@
 | GeoPos      | GeoDist           | GeoHash      |
 | GeoRadius   | GeoRadiusByMember |              |
 
+## 部分支持的命令
+| —    | —    | —      |
+| ---- | ---- | ------ |
+| Mset | Mget | Exists |
+| Del  |      |        |
+
+Mset Mget Exists Del 在分片模式下一条命令只支持一个key或一对key value的参数输入。
