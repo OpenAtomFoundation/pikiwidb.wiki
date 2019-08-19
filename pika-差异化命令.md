@@ -94,7 +94,7 @@ pika原创命令, 功能为杀死当前所有链接（不包括同步进程但�
 ### flushdb [string | hash | set | zset | list ]
 flushdb命令允许只清除指定数据结构的所有数据, 如需删除所有数据请使用flushall
 
-### keys [string | hash | set | zset | list ]
+### keys pattern [string | hash | set | zset | list ]
 keys命令允许只输出指定数据结构的所有key, 如需输出所有结构的key请不要使用参数
 
 ### slaveof ip port [write2file-name] [write2file-pos] [force]
