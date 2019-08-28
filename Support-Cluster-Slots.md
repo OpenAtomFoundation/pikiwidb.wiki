@@ -12,7 +12,7 @@
 
 3. 由于pika不支持transaction 需要对codis做一些改动，详细见[提交](https://github.com/left2right/codis/commit/a295f5446a6661e84d20574c8a57455a4d439f48)
 
-4. coids使用crc32的哈希算法，默认使用1024个slot，对应配置文件配置default-slot-num。
+4. coids使用crc32算法，默认使用1024个slot，对应配置文件配置default-slot-num。
 
 #### 1, 初始化拓扑
 
