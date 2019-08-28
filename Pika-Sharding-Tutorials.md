@@ -20,6 +20,8 @@
 # Pika instance mode [classic | sharding]
   instance-mode : classic
 ```
+`default-slot-num` 参数是slot的总数，对于单个pika上需要承载多少slot 用户需要手动在这个pika实例上添加slot。添加命令详见[slot commands](https://github.com/Qihoo360/pika/wiki/Pika分片命令)。
+ 
 #### 4. 兼容coids，twemproxy方案
 
   目前的分布式框架依赖于开源项目，目前pika兼容codis，twemproxy。
