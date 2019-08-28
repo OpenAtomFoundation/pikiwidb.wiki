@@ -6,9 +6,11 @@
 
 ### pika 兼容codis 方案
 
-目前只支持3.2 版本的 [codis](https://github.com/CodisLabs/codis) 
+1. 目前只支持3.2 版本的 [codis](https://github.com/CodisLabs/codis) 
 
-dashboard 的 migration_method 选项需要配置为 "semi-async" （默认配置）
+2. dashboard 的 migration_method 选项需要配置为 "semi-async" （默认配置）
+
+3. 由于pika不支持transaction 需要对codis做一些[改动](https://github.com/left2right/codis/commit/a295f5446a6661e84d20574c8a57455a4d439f48)
  
 #### 1, 初始化拓扑
 
