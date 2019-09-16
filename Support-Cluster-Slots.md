@@ -28,7 +28,7 @@ pika1 和pika2 属于group1，pika2 是pika1 的全量备份，也就是pika2上
 
 1.1，在pika1，pika2上执行pkcluster addslots 0-511
 
-1.2，pika2 上执行pkcluster slotsslave pika1_ip pika1_port 0-511
+1.2，pika2 上执行pkcluster slotsslaveof pika1_ip pika1_port 0-511
 
 1.3，在codis分配相对应的slots给group1
 
