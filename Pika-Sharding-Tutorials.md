@@ -18,7 +18,7 @@
 # if this option is set to 'sharding', that means pika support multiple Table, you
 # can specify slot num for each table, in this mode, option default-slot-num enable
 # Pika instance mode [classic | sharding]
-  instance-mode : classic
+  instance-mode : sharding
 ```
 `default-slot-num` 参数是slot的总数，对于单个pika上需要承载多少slot 用户需要手动在这个pika实例上添加slot。添加命令详见[slot commands](https://github.com/Qihoo360/pika/wiki/Pika分片命令)。
  
