@@ -25,6 +25,9 @@
   关于slots的基本操作详见 [slot commands](https://github.com/Qihoo360/pika/wiki/Pika分片命令)
 
 #### 3. 配置文件说明
+
+相关的配置文件调参
+
 ```
 # default slot number each table in sharding mode
   default-slot-num : 1024
@@ -35,9 +38,21 @@
 # can specify slot num for each table, in this mode, option default-slot-num enable
 # Pika instance mode [classic | sharding]
   instance-mode : sharding
+
+# Pika write-buffer-size
+write-buffer-size : 67108864
+
+# If the total size of all live memtables of all the DBs exceeds
+# the limit, a flush will be triggered in the next DB to which the next write
+# is issued.
+max-write-buffer-size : 10737418240
+
+# max-cache-files default is 5000
+max-cache-files : 5000
 ```
-`default-slot-num` 参数是slot的总数，对于单个pika上需要承载多少slot 用户需要手动在这个pika实例上添加slot。添加命令详见[slot commands](https://github.com/Qihoo360/pika/wiki/Pika分片命令)。
- 
+配置文件的说明可以在[配置说明](https://github.com/Qihoo360/pika/wiki/pika-配置文件说明)中找到。
+特别说明的是write-buffer-size 代表的是每一个rockdb实例的每一个memtable的大小，所有的rocksdb的所有的memtable大小上限由
+max-write-buffer-size控制。如果达到max-write-buffer-size数值，每个rocksdb 实例都会尝试flush当前的memtable以减少内存使用。
 #### 4. 兼容coids，twemproxy方案
 
   目前的分布式框架依赖于开源项目，目前pika兼容codis，twemproxy。
