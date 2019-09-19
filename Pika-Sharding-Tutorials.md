@@ -47,8 +47,8 @@ write-buffer-size : 67108864
 # is issued.
 max-write-buffer-size : 10737418240
 
-# max-cache-files default is 5000
-max-cache-files : 5000
+# maximum value of Rocksdb cached open file descriptors
+max-cache-files : 100
 ```
 配置文件的说明可以在[配置说明](https://github.com/Qihoo360/pika/wiki/pika-配置文件说明)中找到。
 特别说明的是write-buffer-size 代表的是每一个rockdb实例的每一个memtable的大小，所有的rocksdb的所有的memtable大小上限由
