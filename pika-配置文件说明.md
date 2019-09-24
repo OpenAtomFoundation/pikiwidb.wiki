@@ -157,6 +157,9 @@ max-cache-files : 5000
 [Rocksdb-Basic-Tuning](https://github.com/facebook/rocksdb/wiki/Setup-Options-and-Basic-Tuning)
 max-write-buffer-size : 10737418240
 
+# 限制命令返回数据的大小，应对类似于keys *等命令，返回值过大将内存耗尽。
+max-client-response-size : 1073741824
+
 # pika引擎中层级因子, 用于控制每个层级与上一层级总容量的倍数关系, 默认为10(倍), 允许调整为5(倍) 
 max-bytes-for-level-multiplier : 10
 ```
