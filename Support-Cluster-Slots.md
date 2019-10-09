@@ -38,7 +38,7 @@ pika1 和pika2 属于group1，pika2 是pika1 的全量备份，也就是pika2上
 
 如果有新实例加入， 假设pika5 pika6 作为group3 加入集群。 打算迁移slot1 到pika5。
 
- pika5 需要预先按照1.1中所述建立slot 1
+ pika5 需要预先按照1.1中所述(pkcluster addslots 1)建立slot 1,
 
 未做分配前，原始拓扑 如下图
 
@@ -60,7 +60,7 @@ pika1 和pika2 属于group1，pika2 是pika1 的全量备份，也就是pika2上
 
 ![after](https://whoiami.github.io/public/images/images/after.png)
 
-2.5 用pkcluster slotsslaveof no one 1, pkcluster removeslots 1清理pika1 pika2 上的slot1 数据
+2.5 用pkcluster slotsslaveof no one 1, pkcluster delslots 1清理pika1 pika2 上的slot1 数据
 
 <br/>
 
