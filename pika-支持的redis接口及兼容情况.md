@@ -50,7 +50,10 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
 |接口|HSET|HSETNX|HVALS|HSCAN|HSTRLEN|
-|状态|o|o|o|o|o|
+|状态|!|o|o|o|o|
+
+**备注:**
+* HSET操作：暂不支持单条命令设置多个field value，如有需求请用HMSET
 
 ## Lists
 
