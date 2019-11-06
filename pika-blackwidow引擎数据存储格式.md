@@ -26,7 +26,7 @@ blackwidow中的list由两部分构成，元数据(meta_key, meta_value), 和普
 1. 每个list链表的meta_key和meta_value的落盘方式:
 ![](https://i.imgur.com/083SjIc.png)
 
-meta_key实际上就是list链表的key, 而meta_value由五个部分构成: 4Bytes的List size(用于存储当前链表中总共有多少个结点) + 4Bytes的Version(用于秒删功能) + 4Bytes的Timestamp(用于记录我们给这个List链表设置的超时时间的时间戳， 默认为0) + 4Bytes的Left Index（数组的左边界) + 4Bytes的Right Index(数组的右边界)
+meta_key实际上就是list链表的key, 而meta_value由五个部分构成: 8Bytes的List size(用于存储当前链表中总共有多少个结点) + 4Bytes的Version(用于秒删功能) + 4Bytes的Timestamp(用于记录我们给这个List链表设置的超时时间的时间戳， 默认为0) + 8Bytes的Left Index（数组的左边界) + 8Bytes的Right Index(数组的右边界)
 
 2. list链表中data_key和data_value的落盘方式:
 ![](https://i.imgur.com/FBBn6kd.png)
