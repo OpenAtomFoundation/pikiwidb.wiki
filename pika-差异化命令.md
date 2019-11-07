@@ -60,7 +60,7 @@ level-compaction-dynamic-level-bytes  |o|  x
 cache-index-and-filter-blocks |o|  x
 block-size              |o|     x
 block-cache             |o|     x
-
+sync-window-size        |o|	o
 
 
 
