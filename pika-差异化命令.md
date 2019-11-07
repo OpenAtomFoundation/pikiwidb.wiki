@@ -70,6 +70,9 @@ purgelogsto为pika原创命令, 功能为手动清理日志, 类似mysql的purge
 ### client list
 与redis相比, 展示的信息少于redis
 
+### client list order by [addr|idle]
+pika原创命令，功能为按照ip address 或者 connection idle时间排序
+
 ### client kill all
 pika原创命令, 功能为杀死当前所有链接（不包括同步进程但包含自己）
 
