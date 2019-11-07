@@ -133,6 +133,8 @@ slave-priority :
 # 需要先执行slaveof no one关闭同步配置, 之后即可通过config set动态修改
 identify-binlog-type : new
 
+# 主从同步流量控制的的窗口，主从高延迟情形下可以通过提高该参数提高同步性能。默认值9000最大值90000。
+sync-window-size : 9000
 
 ###################
 #Critical Settings#
