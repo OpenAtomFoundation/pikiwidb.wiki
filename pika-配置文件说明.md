@@ -65,7 +65,7 @@ daemonize : yes
 dump-path : /data1/pika9001/dump/
 
 # dump目录过期时间, 单位为天, 默认为0即永不过期
-dump-exipre: 0
+dump-expire: 0
 
 # pidfile Path pid文件目录
 pidfile : /data1/pika9001/pid/9001.pid
