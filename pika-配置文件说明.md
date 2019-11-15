@@ -143,7 +143,7 @@ sync-window-size : 9000
 # write2file文件体积, 默认为100MB, 一旦启动不可修改,  limited in [1K, 2G]
 binlog-file-size : 104857600
 
-# 压缩方式[snappy | zlib | none]默认为snappy, 一旦启动不可修改
+# 压缩方式[snappy, zlib, lz4, zstd]默认为snappy, 一旦启动不可修改
 compression : snappy
 
 # 指定后台flush线程数量, 默认为1, 范围为[1, 4]
