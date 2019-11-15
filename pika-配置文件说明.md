@@ -144,6 +144,7 @@ sync-window-size : 9000
 binlog-file-size : 104857600
 
 # 压缩方式[snappy, zlib, lz4, zstd]默认为snappy, 一旦启动不可修改
+# 官方发布的二进制提供默认的snaapy的静态连接。如果需要其他压缩方式请自行下载相应静态库并进行编译。
 compression : snappy
 
 # 指定后台flush线程数量, 默认为1, 范围为[1, 4]
