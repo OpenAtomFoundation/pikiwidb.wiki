@@ -12,6 +12,7 @@
 ### 1. 简介
 - 需要进行全同步时，master会将db文件dump后发送给slave
 - 通过rsync的deamon模式实现db文件的传输
+- 默认使用pika port+1000作为rysnc同步端口
 ### 2. 实现逻辑
 1. 在pika实例启动的同时会启动Rsync服务
 2. master发现某一个partition需要全同步时，判断是否有备份文件可用，如果没有先dump一份
