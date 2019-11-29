@@ -1,6 +1,6 @@
 ## 背景 ：
 <br/></br>
-从库Pika得到主库的全部DB结构，接下来以partition维度做Trysync，如果从库确认可以增量同步，从库将以partition为维度进行增量同步。
+从库Pika得到主库的全部DB结构，接下来以partition维度做Trysync，如果从库确认可以增量同步，从库将以partition为维度进行增量同步。默认使用pika port+2000的端口进行增量同步。
 
 ### Binlog 结构：
 <br/></br>
