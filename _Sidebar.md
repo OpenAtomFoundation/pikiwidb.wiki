@@ -22,6 +22,7 @@
     - [Pika多库版命令、参数变化参考](https://github.com/Qihoo360/pika/wiki/Pika%E5%A4%9A%E5%BA%93%E7%89%88%E5%91%BD%E4%BB%A4%E3%80%81%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E5%8F%82%E8%80%83)
     - [Pika分片版本命令](https://github.com/Qihoo360/pika/wiki/Pika%E5%88%86%E7%89%87%E5%91%BD%E4%BB%A4)
     - [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
+    - [Pika兼容Codis方案](https://github.com/Qihoo360/pika/wiki/Support-Cluster-Slots)
 
 
 - 设计与实现
