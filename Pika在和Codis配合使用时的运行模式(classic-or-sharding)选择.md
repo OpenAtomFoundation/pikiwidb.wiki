@@ -17,11 +17,11 @@ Pika的配置文件中的instance-mode配置项有classic和sharding两个选项
 1. 启动Pika masters多个实例(sharding模式)，一般default-slot-num会跟Codis默认slots数目相同。
 1. Codis中增加Group(数量),并把Pika masters多个实例增加到Codis对应的Group中
 1. Codis中初始化slots,一般会用rebalance all slots操作
-1. 按照Codis中初始化后的slots信息，在对应Pika master实例中执行pkcluster addslots $slots命令，比如:pkcluster addslots 0-100,添加slot操作失误可通过pkcluster delslots命令进行删除.相关命令：[相关命令](https://github.com/Qihoo360/pika/wiki/Pika%E5%88%86%E7%89%87%E5%91%BD%E4%BB%A4)
+1. 按照Codis中初始化后的slots信息，在对应Pika master实例中执行`pkcluster addslots $slots`命令，比如:`pkcluster addslots 0-100`,添加slot操作失误可通过 `pkcluster delslots $slot` 命令进行删除.相关命令：[相关命令](https://github.com/Qihoo360/pika/wiki/Pika%E5%88%86%E7%89%87%E5%91%BD%E4%BB%A4)
 1. 测试只添加了Pika masters时的可用性(Codis中slots的分布和pika sharding分布是否一致，不一致会返回错误)
 1. 启动Pika slaves多个实例(sharding模式)，一般default-slot-num会跟Codis默认slots数目相同。
-1. Pika slave和对应的master一样执行pkcluster addslots $slot命令和pkcluster slotsslaveof $masterIp $masterPort $slot命令($slot应于master实例上存在的slots相对应)。添加slot操作失误可通过pkcluster delslots命令进行删除。[相关命令](https://github.com/Qihoo360/pika/wiki/Pika%E5%88%86%E7%89%87%E5%91%BD%E4%BB%A4)
-1. 测试加入Pika slave后数据的同步情况(可在master上通过pkcluster info slot $slot查看某个slot的同步情况)
+1. Pika slave和对应的master一样执行 `pkcluster addslots $slot` 命令和 `pkcluster slotsslaveof $masterIp $masterPort $slot` 命令($slot应于master实例上存在的slots相对应)。添加slot操作失误可通过 `pkcluster delslots $slot` 命令进行删除。[相关命令](https://github.com/Qihoo360/pika/wiki/Pika%E5%88%86%E7%89%87%E5%91%BD%E4%BB%A4)
+1. 测试加入Pika slave后数据的同步情况(可在master上通过 `pkcluster info slot $slot` 查看某个slot的同步情况)
 
 此时，初始化完成。由于Codis默认最大slots分片数量是1024，如果slots在节点较少的Pika实例中进行分布的话，每个Pika实例分得的slots数量会比较多。对于文件系统来说在一个文件目录中创建大量的子目录进行读写响应延迟会大大增加。因此不推荐使用较少数量的Pika实例。另外一个办法就是(自己动手)修改一下Codis，改成可配置的最大slots分片数量。但是slots数量过少可能会存在key在Pika实例之间的分布不均匀的情况。
 
@@ -41,24 +41,24 @@ Pika的配置文件中的instance-mode配置项有classic和sharding两个选项
 
 ![before](https://whoiami.github.io/public/images/images/before.png)
 
-* pika5中执行命令 pkcluster addslots 1 建立slot 1, 
+* pika5中执行命令 `pkcluster addslots 1` 建立slot 1, 
 
-* 在pika5中执行命令pkcluster slotsslaveof  pika1_ip  pika1_port  1 把slot1 同步到pika5上
+* 在pika5中执行命令 `pkcluster slotsslaveof  pika1_ip  pika1_port  1` 把slot1 同步到pika5上
 
-* 在pika6中执行命令pkcluster slotsslaveof pika5_ip pika5_port 1 把slot1 同步到pika6上 保证顺序，先建立pika5 和pika1 的同步关系，再建立pika6 和pika5的同步关系。
+* 在pika6中执行命令 `pkcluster slotsslaveof pika5_ip pika5_port 1` 把slot1 同步到pika6上 保证顺序，先建立pika5 和pika1 的同步关系，再建立pika6 和pika5的同步关系。
 
 ![middle1](https://whoiami.github.io/public/images/images/middle1.png)
 
-* 在pika1上用pkcluster info slot 1 观察pika5的lag很小的时候，通过Codis slots migrate，将slot1指向 group3(pika5)。
+* 在pika1上用 `pkcluster info slot 1` 观察pika5的lag很小的时候，通过Codis slots migrate，将slot1指向 group3(pika5)。
 
 ![middle2](https://whoiami.github.io/public/images/images/middle2.png)
 
-* 观察pika1上lag为0，pika5 做pkcluster slotsslaveof no one 1 
+* 观察pika1上lag为0，pika5 做 `pkcluster slotsslaveof no one 1 `
 
 ![after](https://whoiami.github.io/public/images/images/after.png)
 
-* pika2执行命令：pkcluster slotsslaveof no one 1, pkcluster delslots 1 清理slot1 数据
-* pika1执行命令pkcluster delslots 1 清理slot1 数据
+* pika2执行命令： `pkcluster slotsslaveof no one 1`, `pkcluster delslots 1` 清理slot1 数据
+* pika1执行命令 `pkcluster delslots 1` 清理slot1 数据
 <br/>
 
 整个过程可以参考：[扩容](https://github.com/Qihoo360/pika/wiki/Support-Cluster-Slots)
