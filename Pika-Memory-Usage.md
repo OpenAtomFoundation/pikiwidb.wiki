@@ -4,6 +4,7 @@
 
 #### 1. rocksdb 内存占用 
 命令行命令 info data 
+
 used_memory_human = db_memtable_usage + db_tablereader_usage
 
 相应配置及对应影响参数
