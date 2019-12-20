@@ -136,6 +136,11 @@ identify-binlog-type : new
 # 主从同步流量控制的的窗口，主从高延迟情形下可以通过提高该参数提高同步性能。默认值9000最大值90000。
 sync-window-size : 9000
 
+# 客户端连接的接收buffer大小，可配置的数值为67108864(64MB) 或 268435456(256MB) 或 536870912(512MB)
+# 默认是268435456(256MB)，需要注意的是主从的配置需要一致。
+# 单条命令超过此buffer大小，服务端会自动关闭与客户端的连接。
+max-conn-rbuf-size : 268435456
+
 ###################
 #Critical Settings#
 #    危险参数      #
@@ -165,4 +170,13 @@ max-client-response-size : 1073741824
 
 # pika引擎中层级因子, 用于控制每个层级与上一层级总容量的倍数关系, 默认为10(倍), 允许调整为5(倍) 
 max-bytes-for-level-multiplier : 10
+
+# 统计对于key的操作次数，对于操作频繁的一部分key做小规模compaction
+# max-cache-statistic-keys 为受监控key的数量，配置为0代表关闭此功能
+max-cache-statistic-keys : 0
+
+# 如果开启小规模compaction，如果对于key操作次数超过small-compaction-threshold上限，那么对该key进行compaction
+small-compaction-threshold : 5000
+
+
 ```
