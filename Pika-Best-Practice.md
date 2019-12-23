@@ -131,7 +131,7 @@ Pika在3.0.7版本对网络库进行了改造，原先网络通信以及数据�
 **pika最佳实践之三十一：**
 
 Pika从3.0.5开始提供了更细致的compact策略，该策略允许对key的操作进行监控并在达到设置阈值的时候对该key进行单独的compact，这个功能仅对hash，set，zset，list这四种含有field的数据结构生效，对应的参数为:
-* `max-cache-statistic-keys`        设置受监控key的数量，例如1000000（监控100万个key）
+* `max-cache-statistic-keys`        设置受监控key的数量，例如10000（监控1万个key）
 * `small-compaction-threshold`      设置操作阈值（该key中有多少个field被修改或该key中的filed被修改超多多少次），例如500
 
 该功能特别适合（包括并不限于）以下或类似的使用场景，它能够将这些场景中的无效数据及时的清除从而确保性能的持续稳定：
