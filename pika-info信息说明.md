@@ -73,11 +73,14 @@ repl_state: connected ----------------------------------------- 从库同步连�
  
 # Keyspace（key数量展示，按照数据类型分类展示，默认不更新，仅在执行info keyspace 1的时候刷新该信息）
 # Time:2016-04-22 17:08:33 ------------------------------------ 上一次统计的时间
-kv   keys:43
-hash keys:503
-list keys:0
-zset keys:0
-set  keys:0
+db0 Strings_keys=100004, expires=0, invaild_keys=0
+db0 Hashes_keys=2, expires=0, invaild_keys=0
+db0 Lists_keys=0, expires=0, invaild_keys=0
+db0 Zsets_keys=1, expires=0, invaild_keys=0
+db0 Sets_keys=0, expires=0, invaild_keys=0
+# keys：当前有效KEY的数量，等同于redis的keys 
+# expires：keys中带有expire属性的key的数量，等同于Redis 
+# invalid_keys：pika独有，指已经失效（标记删除），但还未被rocksdb彻底物理删除的key，虽然这些key不再会被访问到，但会占用一定磁盘空间，如果发现较大可以通过执行compact来彻底清理
 
 # DoubleMaster(MASTER)
 role:master --------------------------------------------------- 双主角色
