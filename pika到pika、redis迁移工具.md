@@ -4,6 +4,9 @@ pika_port
 ## 项目作者：
 [AlexStocks](https://github.com/alexstocks)
 
+## 适用版本：
+3.1 和 2.x
+
 ## 项目地址：
 [https://github.com/ipixiu/pika-tools](https://github.com/ipixiu/pika-tools)
 
