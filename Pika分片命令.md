@@ -50,7 +50,7 @@
 
 等价于 `pkcluster slotsslave ip port all` 命令
 
-## 自pika3.2.3开始，分片模式支持动态创建table的功能。为了保持与原命令的兼容性和对多table不使用者的学习成本，pika默认会自动创建table 0，slot num为配置文件中的配置。使用其他table时，需要手动创建。
+## 自pika3.3开始，分片模式支持动态创建table的功能。为了保持与原命令的兼容性和对多table不使用者的学习成本，pika默认会自动创建table 0，slot num为配置文件中的配置。使用其他table时，需要手动创建。
 ### 1. `pkcluster addtable` 命令：
 
 作用：用于创建table，创建时需指定table-id,max-slot-num。默认table-id为0。
