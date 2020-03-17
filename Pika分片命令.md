@@ -50,6 +50,50 @@
 
 等价于 `pkcluster slotsslave ip port all` 命令
 
+## 自pika3.2.3开始，分片模式支持动态创建table的功能。为了保持与原命令的兼容性和对多table不使用者的学习成本，pika默认会自动创建table 0，slot num为配置文件中的配置。使用其他table时，需要手动创建。
+### 1. `pkcluster addtable` 命令：
+
+作用：用于创建table，创建时需指定table-id,max-slot-num。默认table-id为0。
+
+`pkcluster addtable 1 64`:创建table-id为1，max-slot-num为64的表。
+
+### 2. `pkcluster deltalbe` 命令：
+
+作用：用于删除table-id的表，并删除表中所有slot
+
+` pkcluster deltable 1` :删除table-id 为1的表，并删除表中所有slot。
+
+### 3.`pkcluster addslots`命令：
+
+作用:在table-id的表中中添加指定ID的slot，ID的区间为[0，max-slot-num - 1]，支持以下三种指定ID的语法.不指定table-id时在默认表中添加。
+
+`pkcluster addslots 0-2 1`: 在table-id为1的表中添加id为0,1,2的三个slot
+
+`pkcluster addslots 0-2,3 1`: 在table-id为1的表中添加id为0,1,2,3的四个slot
+
+`pkcluster addslots 0,1,2,3,4 1`: 在table-id为1的表中添加id为0,1,2,3,4的五个slot
+
+### 4.`pkcluster delslots`命令：
+
+作用:在table-id的表中删除指定ID的slot，ID的区间为[0，max-slot-num - 1]，支持以下三种指定ID的语法
+
+`pkcluster delslots 0-2 1`: 在table-id为1的表中删除id为0,1,2的三个slot
+
+`pkcluster delslots 0-2,3 1`: 在table-id为1的表中删除id为0,1,2,3的四个slot
+
+`pkcluster delslots 0,1,2,3,4 1`: 在table-id为1的表中删除id为0,1,2,3,4的五个slot
+
+### 5.`pkcluster slotsslaveof`命令：
+
+作用:用于table-id的表下某些slot向其他Pika实例对应slot发起同步数据请求或者取消同步请求，指定slot的语法和上面addslots/delslots类似，但是这个命令中还支持使用all，表示table-id下的所有slot
+
+`pkcluster slotsslaveof no one  [0-3,8-11 | all] 1 ` 指定table-id为1的表中slot断开主从同步
+
+`pkcluster slotsslaveof ip port [0-3,8,9,10,11 | all] 1` 指定table-id为1的表中slot建立主从同步
+
+`pkcluster slotsslaveof ip port [0,2,4,6,7,8,9 | all] force 1` 指定table-id为1的表中slot进行全同步
+
+
 <br/>
 
 ## 注意：
