@@ -11,7 +11,7 @@
 
 `pkcluster info slot`: 查看默认table中所有slot的同步信息
 
-`pkcluster info slot table0:0`: 查看table0下ID为0对应slot的同步信息
+`pkcluster info slot db0:0`: 查看table0下ID为0对应slot的同步信息
 
 
 ### 2.`pkcluster addslots`命令：
