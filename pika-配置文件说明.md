@@ -52,6 +52,11 @@ databases : 1
 # 分片模式下每一个table中默认的slot数量
 default-slot-num：16
 
+# 定义一个副本组又多少个从副本，目前支持的配置选项范围[0, 1, 2, 3, 4], 0代表不开启此功能
+replication-num : 0
+# 定义在返回客户端之前主副本收到多少个从副本的ACK反馈信息。目前可以配置的选项范围[0, ...replicaiton-num]，0代表不开启此功能。
+consensus-level : 0
+
 # Pika的dump文件名称前缀, bgsave后生成的文件将以该前缀命名
 dump-prefix : backup-
  
