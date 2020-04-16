@@ -60,7 +60,7 @@ used_cpu_user_children:0.05 ----------------------------------- Pika子进程用
 # Replication(MASTER)
 role:master --------------------------------------------------- 本实例角色
 connected_slaves:1 -------------------------------------------- 当前从库数量
-slave0:ip=192.168.1.1,port=57765,state=online,sid=2,lag=0 ----- 当前从库连接信息，如果有多个从库则依次展示
+slave0:ip=192.168.1.1,port=57765,state=online,sid=2,lag=0 ----- lag：当前主从binlog相差的字节数（byte），如果有多个从库则依次展示
  
 #从库（区别仅在于同步信息的展示）：
 # Replication(SLAVE)
