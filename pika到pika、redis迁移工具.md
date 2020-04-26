@@ -9,6 +9,7 @@ pika_port
 
 ## 项目地址：
 [https://github.com/ipixiu/pika-tools](https://github.com/ipixiu/pika-tools)
+[https://github.com/Axlgrep/pika-tools 长期维护地址需自行编译](https://github.com/Axlgrep/pika-tools)
 
 ## 二进制包：
 [https://github.com/ipixiu/pika-port-bin](https://github.com/ipixiu/pika-port-bin)
