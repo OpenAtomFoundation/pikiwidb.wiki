@@ -113,7 +113,7 @@ xxx.qihoo.net:8221> compact
 OK
 ~~~
 一般keyspace比较大时，执行完compact命令后，占用空间会显著减小，但是耗时比较长，对读写性能也有影响，所以建议在流量不大的情况下执行
-## readonly
+## readonly （3.1之后版本废除）
 该命令用户设置服务器的写权限；执行方式为：
 1）“readonly on”  
 2）“readonly off”  
