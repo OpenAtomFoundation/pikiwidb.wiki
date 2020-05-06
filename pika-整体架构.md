@@ -6,11 +6,11 @@ Pika 一款开源的高性能持久化的NoSQL产品，兼容Redis协议，数�
 
 Pika可以通过配置文件中的instance-mode配置项，设置为classic和sharding，来选择运行经典模式（Classic）还是分布式模式（Sharding）的Pika。
 
-### 1.经典模式（主从）
+### 1. 经典（主从）模式
 
 ![](https://raw.githubusercontent.com/simpcl/simpcl.github.io/master/PikaClassic.png)
 
 
-### 2.分布式模式
+### 2. 分布式模式
 
 ![](https://raw.githubusercontent.com/simpcl/simpcl.github.io/master/PikaCluster.png)
