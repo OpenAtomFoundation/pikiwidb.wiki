@@ -1,8 +1,8 @@
 
-## 经典模式
+### 经典模式
 
-![整体架构图](https://i.imgur.com/3EddctB.png)
+![](https://raw.githubusercontent.com/simpcl/simpcl.github.io/master/PikaClassic.png)
 
-## 分布式模式
+### 分布式模式
 
 ![](https://raw.githubusercontent.com/simpcl/simpcl.github.io/master/PikaCluster.png)
