@@ -22,12 +22,11 @@
     - [Pika多库版命令、参数变化参考](https://github.com/Qihoo360/pika/wiki/Pika%E5%A4%9A%E5%BA%93%E7%89%88%E5%91%BD%E4%BB%A4%E3%80%81%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E5%8F%82%E8%80%83)
     - [Pika分片版本命令](https://github.com/Qihoo360/pika/wiki/Pika%E5%88%86%E7%89%87%E5%91%BD%E4%BB%A4)
     - [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
+    - [Pika搭配Codis的使用模式选择与集群搭建](https://github.com/Qihoo360/pika/wiki/Pika%E5%9C%A8%E5%92%8CCodis%E9%85%8D%E5%90%88%E4%BD%BF%E7%94%A8%E6%97%B6%E7%9A%84%E8%BF%90%E8%A1%8C%E6%A8%A1%E5%BC%8F(classic-or-sharding)%E9%80%89%E6%8B%A9)
     - [Pika配合Codis扩容案例](https://github.com/Qihoo360/pika/wiki/Support-Cluster-Slots)
-    - [Pika配合Codis使用模式选择](https://github.com/Qihoo360/pika/wiki/Pika%E5%9C%A8%E5%92%8CCodis%E9%85%8D%E5%90%88%E4%BD%BF%E7%94%A8%E6%97%B6%E7%9A%84%E8%BF%90%E8%A1%8C%E6%A8%A1%E5%BC%8F(classic-or-sharding)%E9%80%89%E6%8B%A9)
-
 
 - 设计与实现
-    - [整体架构](pika-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84)
+    - [整体技术架构](pika-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84)
     - [线程模型](pika-%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B)
     - [全同步](pika-%E5%85%A8%E5%90%8C%E6%AD%A5)
     - [增量同步](https://github.com/Qihoo360/pika/wiki/pika-%E5%A2%9E%E9%87%8F%E5%90%8C%E6%AD%A5)
