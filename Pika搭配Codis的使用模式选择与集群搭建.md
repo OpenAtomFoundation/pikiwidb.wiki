@@ -5,15 +5,9 @@ Pika的配置文件中的instance-mode配置项有classic和sharding两个选项
 
 ## Pika和Codis配合使用时，Pika运行模式的选择
 在Pika Cluster问世之前，为解决海量KV存储问题，把Codis和Pika进行配合使用是很多用户的临时选择。
-在使用时一般有两种选择：1.Codis+Pika(classic模式)  2.Codis+Pika(sharding模式)
-### 1. 要存储的数据容量大小比较固定(不存在进行扩容的情况)。
-这种情况一般使用Codis+数量固定的Pika(classic模式)就可以解决。这种选择的搭建过程比较简单，跟原生Codis使用方式大部分一样，不同之处就是在添加Redis到Group的时候替换成添加Pika实例就可以了。它的缺点就是不能扩容。配置Pika的时候应该注意的地方是：
-1. 使用数量尽量少的Pika实例共享同一个盘(尤其SATA盘)，发挥rocksdb顺序写的优势，减少rocksdb在做compact对其他实例处理请求的干扰。
-1. 搭建集群时Pika无需做额外操作(因为Pika并不知道slots的存在，slots的信息都保存在Codis中)。
-1. Pika数据的备份可以使用slave异步来做。Pika master挂掉后用以做替代。
+目前我们推荐 Codis+Pika(sharding模式)。
 
-### 2. 要存储的数据容量比较大并且有扩容和缩容的需求。
-这种情况一般使用Codis+Pika(sharding模式)来解决。这种选择的优点是：扩容和缩容比较容易，并且由于Pika是用独立的rocksdb实例来实现slot的，相对于以key为单位的迁移，这种以slot为单位的迁移会使得扩容速度大大加快。缺点也是有的：由于目前Pika版本还没有实现不同slot的文件目录可配置成不同地址(目前都在dp-path文件目录下)，也就没办法让不同slot使用不同的磁盘，这样，如果同一个Pika实例下slots数量多的话，实际上会对磁盘进行了随机写，写入速度也会大大下降，目录过多也受文件系统的约束。初始化搭建主要过程：
+这种选择的优点是：扩容和缩容比较容易，并且由于Pika是用独立的rocksdb实例来实现slot的，相对于以key为单位的迁移，这种以slot为单位的迁移会使得扩容速度大大加快。缺点也是有的：由于目前Pika版本还没有实现不同slot的文件目录可配置成不同地址(目前都在dp-path文件目录下)，也就没办法让不同slot使用不同的磁盘，这样，如果同一个Pika实例下slots数量多的话，实际上会对磁盘进行了随机写，写入速度也会大大下降，目录过多也受文件系统的约束。初始化搭建主要过程：
 1. 搭建好Codis环境(codis-dashboard, codis-proxy, codis-fe)和确认slots数目(Codis官方版本默认1024).
 1. 启动Pika masters多个实例(sharding模式)，一般default-slot-num会跟Codis默认slots数目相同。
 1. Codis中增加Group(数量),并把Pika masters多个实例增加到Codis对应的Group中
