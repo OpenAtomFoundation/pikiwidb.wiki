@@ -36,11 +36,11 @@ Pika的配置文件中的instance-mode配置项有classic和sharding两个选项
 
 ![before](https://whoiami.github.io/public/images/images/before.png)
 
-* pika5中执行命令 `pkcluster addslots 1` 建立slot 1, 
+* pika5中执行命令 `pkcluster addslots 1` 创建slot 1, 
 
-* 在pika5中执行命令 `pkcluster slotsslaveof  pika1_ip  pika1_port  1` 把slot1 同步到pika5上
+* 在pika5中执行命令 `pkcluster slotsslaveof  pika1_ip  pika1_port  1` 把slot1 的数据同步到pika5上
 
-* 在pika6中执行命令 `pkcluster slotsslaveof pika5_ip pika5_port 1` 把slot1 同步到pika6上 保证顺序，先建立pika5 和pika1 的同步关系，再建立pika6 和pika5的同步关系。
+* 确认pika5中slot1中的数据全同步完成后，在pika6中执行命令 `pkcluster slotsslaveof pika5_ip pika5_port 1` 把slot1 同步到pika6上 保证顺序，先建立pika5 和pika1 的同步关系，再建立pika6 和pika5的同步关系。
 
 ![middle1](https://whoiami.github.io/public/images/images/middle1.png)
 
