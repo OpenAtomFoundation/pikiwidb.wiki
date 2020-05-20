@@ -45,9 +45,9 @@ pika1 和pika2 属于group1，pika2 是pika1 的全量备份，也就是pika2上
 
 ![before](https://whoiami.github.io/public/images/images/before.png)
 
-2.1 在pika5上通过pkcluster slotsslaveof  pika1_ip  pika1_port  1 把slot1 同步到pika5上
+2.1 在pika5上通过pkcluster slotsslaveof  pika1_ip  pika1_port  1 把slot1 同步到pika5上，等全同步结束进行下一步。
 
-2.2 在pika6上通过pkcluster slotsslaveof pika5_ip pika5_port 1 把slot1 同步到pika6上 （保证slot1 有副本）保证2.1，2.2 的顺序，先建立pika5 和pika1 的同步关系，再建立pika6 和pika5的同步关系。因为pika5有可能会全同步，先建立pika5和pika6的关系会造成同步异常。
+2.2 在pika6上通过pkcluster slotsslaveof pika5_ip pika5_port 1 把slot1 同步到pika6上 （保证slot1在新的group上有副本）保证2.1，2.2 的顺序，先建立pika5 和pika1 的同步关系，再建立pika6 和pika5的同步关系。因为pika5有可能会全同步，先建立pika5和pika6的关系会造成同步异常。
 
 ![middle1](https://whoiami.github.io/public/images/images/middle1.png)
 
