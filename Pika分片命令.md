@@ -13,6 +13,8 @@
 
 `pkcluster info slot db0:0-6,7,8`: 查看table0下ID为0-6,7,8对应slot的同步信息
 
+`pkcluster info table 1`: 查看table1的信息，包括QPS，table分片个数等信息。
+
 
 ### 2.`pkcluster addslots`命令：
 
