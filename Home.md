@@ -27,7 +27,7 @@
 
 
 ##  设计与实现
-- [整体架构](wiki/pika-%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84)
+- [整体架构](wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
 - [线程模型](wiki/pika-%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B)
 - [全同步](wiki/pika-%E5%85%A8%E5%90%8C%E6%AD%A5)
 - [增量同步](https://github.com/Qihoo360/pika/wiki/pika-%E5%A2%9E%E9%87%8F%E5%90%8C%E6%AD%A5)
