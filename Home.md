@@ -51,4 +51,4 @@
 
 ## Develop
 - [Pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
-- [Pika 代码梳理](https%3a%2f%2fgithub.com%2fQihoo360%2fpika%2fwiki%2fPika%e4%bb%a3%e7%a0%81%e6%a2%b3%e7%90%86%ef%bc%88Pika%e4%bc%a0%e7%81%ab%e8%ae%a1%e5%88%92%ef%bc%89)
+- [Pika 代码梳理](Pika%E4%BB%A3%E7%A0%81%E6%A2%B3%E7%90%86)
