@@ -6,11 +6,15 @@
 
 ### pika 兼容codis 方案
 
-1. 目前只支持3.2 版本的 [codis](https://github.com/CodisLabs/codis) 
+1. 目前只支持3.2 版本的 [codis](https://github.com/CodisLabs/codis)，部署方式见[codis官方文档](https://github.com/CodisLabs/codis/blob/release3.2/doc/tutorial_zh.md)。
 
 2. dashboard 的 migration_method 选项需要配置为 "semi-async" （默认配置）
 
-3. 由于pika不支持transaction 需要对codis做一些改动，详细见[提交](https://github.com/left2right/codis/commit/a295f5446a6661e84d20574c8a57455a4d439f48)
+
+3.1. 使用3.3.x版本的pika，由于多表功能的添加，跟sentinel不能完美兼容，建议使用[codis release](https://github.com/kernelai/codis/releases)，去掉了对sentinel的依赖。
+
+3.2. 使用3.2.x版本的pika，由于pika不支持transaction 需要对codis做一些改动，详细见[提交](https://github.com/left2right/codis/commit/a295f5446a6661e84d20574c8a57455a4d439f48)
+
 
 4. coids使用crc32算法，默认使用1024个slot，对应配置文件配置default-slot-num。
 
