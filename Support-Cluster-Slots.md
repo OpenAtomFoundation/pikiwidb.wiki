@@ -15,6 +15,10 @@
 3.2. 使用3.2.x版本的pika，由于pika不支持transaction 需要对codis做一些改动，详细见[提交](https://github.com/left2right/codis/commit/a295f5446a6661e84d20574c8a57455a4d439f48)
 
 4. coids使用crc32算法，默认使用1024个slot，对应配置文件配置default-slot-num。
+5. 我们在官方codis的release3.2的基础上针对pika sharding模式做一些功能扩展[github](https://github.com/kernelai/codis)，具体功能为：
+* 增加了对表的支持，使得不同表的数据可以相互隔离。表内可以根据需求自定义slot数目，设置表的密码以及和名单。
+* 对mget，mset的请求拆分后按照group而不是slot重新组装，性能提升明显。
+* 开发了manager模块来替换哨兵组件，在master down掉之后按照lag最少来选master。
 
 #### 1, 初始化拓扑
 
