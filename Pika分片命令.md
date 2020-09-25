@@ -118,5 +118,8 @@
 | GeoRadius   | GeoRadiusByMember |              |
 
 #### 分片模式命令支持计划
+基础设施：支持[hash tags](https://redis.io/topics/cluster-spec)数据分片。用户可以针对具体的使用场景，一定程度上控制数据在集群中的分布。
 
-基本方针是：针对涉及多个Key的命令，需要一定的使用限制，即Keys需要位于同一分片上。
+基本方针：针对涉及多个Key的命令，Keys需要位于同一分片上，即只支持分片内的操作。而全局空间的命令将暂不支持。
+
+例如：支持'RPOPLPUSH src dst'，需要src和dst列表位于同一分片上，而用户可以通过加入hash tag的方式达到该目的。
