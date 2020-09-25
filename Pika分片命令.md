@@ -117,10 +117,6 @@
 | GeoPos      | GeoDist           | GeoHash      |
 | GeoRadius   | GeoRadiusByMember |              |
 
-#### 部分支持的命令
-| —    | —    | —      |
-| ---- | ---- | ------ |
-| Mset | Mget | Exists |
-| Del  |      |        |
+#### 分片模式命令支持计划
 
-Mset Mget Exists Del 在分片模式下一条命令只支持一个key或一对key value的参数输入。
+基本方针是：针对涉及多个Key的命令，需要一定的使用限制，即Keys需要位于同一分片上。
