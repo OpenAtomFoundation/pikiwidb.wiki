@@ -53,7 +53,7 @@ max-cache-files : 100
 配置文件的说明可以在[配置说明](https://github.com/Qihoo360/pika/wiki/pika-配置文件说明)中找到。
 特别说明的是write-buffer-size 代表的是每一个rockdb实例的每一个memtable的大小，所有的rocksdb的所有的memtable大小上限由
 max-write-buffer-size控制。如果达到max-write-buffer-size数值，每个rocksdb 实例都会尝试flush当前的memtable以减少内存使用。
-#### 4. 兼容coids，twemproxy方案
+#### 4. 兼容codis，twemproxy方案
 
   目前的分布式框架依赖于开源项目，目前pika兼容codis，twemproxy。
 
