@@ -82,7 +82,7 @@ pika原创命令, 功能为杀死当前所有链接（不包括同步进程但�
 ### bgsave
 类似redis的bgsave, 先生成一个快照, 然后再将快照数据进行备份, 备份文件存放在dump目录下
 
-### dumpoff
+### dumpoff[Deprecated from v2.0]
 强行终止正在执行的dump进程(bgsave), 执行该命令后备份会立即停止然后在dump目录下生成一个dump-failed文件夹
 
 ### delbackup
