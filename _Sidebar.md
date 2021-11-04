@@ -44,6 +44,8 @@
     - [使用Binlog迁移数据工具](https://github.com/Qihoo360/pika/wiki/%E4%BD%BF%E7%94%A8binlog%E8%BF%81%E7%A7%BB%E6%95%B0%E6%8D%AE%E5%B7%A5%E5%85%B7)
 
 
-
 - Develop
     - [Pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
+
+- Community Meetings
+    - [OpenAtom Foundation Meetings](https://github.com/OpenAtomFoundation/pika/wiki/OpenAtomFoundation-Meetings)
