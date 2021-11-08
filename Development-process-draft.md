@@ -1,5 +1,6 @@
 
                                                                                                                        
+                                                                                                                           
                                                                              ┌────────────────┐                            
                                                                              │  Move the PIP  │                            
                                                                              │  to discarded  │                            
@@ -14,11 +15,11 @@
                                                                                     ╱ ╲                                    
                                                                                    ╱   ╲                                   
                                                                                   ╱     ╲                                  
-        ┌──────────────────┐             ┌──────────────────────┐                ╱       ╲               ┌────────────────┐
-        │    Create an     │             │   Add the issue to   │               ╱         ╲      Y       │  Move the PIP  │
-        │   issue for a    │───────────▶ │ proposed catalog PIPs│ ───────────▶ ▕ Accepted? ▏───────────▶ │  to accepted   │
-        │   new feature    │             │  Page of Github wiki │                                        │    catalog     │
-        └──────────────────┘             └──────────────────────┘                ╲       ╱               └────────────────┘
+        ┌──────────────────┐            ┌────────────────────────┐               ╱       ╲               ┌────────────────┐
+        │    Create an     │            │ Add the issue to PIPs  │              ╱         ╲      Y       │  Move the PIP  │
+        │   issue for a    │──────────▶ │ Page proposed catalog  │ ───────────▶▕ Accepted? ▏───────────▶ │  to accepted   │
+        │   new feature    │            │     of Github wiki     │                                       │    catalog     │
+        └──────────────────┘            └────────────────────────┘               ╲       ╱               └────────────────┘
                                                                                   ╲     ╱                        │         
                                                                                    ╲   ╱                         │         
                                                                                     ╲ ╱                          │         
