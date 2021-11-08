@@ -49,8 +49,8 @@
                                                                                                          └────────────────┘
 
 ## Annotation:
-PIP: Pika Improvement Proposal
-Please attach an issue to a project if the issue is related to that project
-Please transform a note of the project to an issue if needed
+* PIP: Pika Improvement Proposal
+* Please attach an issue to a project if the issue is related to that project
+* Please transform a note of the project to an issue if needed
 
 
