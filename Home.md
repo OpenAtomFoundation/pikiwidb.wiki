@@ -53,4 +53,4 @@
 ## Develop
 - [Pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
 - [Pika 代码梳理](Pika%E4%BB%A3%E7%A0%81%E6%A2%B3%E7%90%86)
-- [2022年开发计划]（https://github.com/OpenAtomFoundation/pika/issues/1141）
+- [2022年开发计划](https://github.com/OpenAtomFoundation/pika/issues/1141)
