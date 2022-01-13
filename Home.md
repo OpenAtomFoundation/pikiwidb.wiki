@@ -54,3 +54,9 @@
 - [Pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
 - [Pika 代码梳理](Pika%E4%BB%A3%E7%A0%81%E6%A2%B3%E7%90%86)
 - [2022年开发计划](https://github.com/OpenAtomFoundation/pika/issues/1141)
+
+## 文章
+- [志哥](http://baotiao.github.io/page2/)pika之父。
+- [宋老师](http://kernelmaker.github.io/)的文章里有大量的leveldb/rocksdb分析的文章，对理解rocksdb很有帮助。
+- [吴老师](https://axlgrep.github.io/)的文章里包含了leveldb/redis实现的分析。
+- [嬛嬛](https://whoiami.github.io/)入门pika设计的首选。
