@@ -15,5 +15,5 @@
 * UNSUBSCRIBE [channel [channel ...]]
 * PUNSUBSCRIBE [pattern [pattern ...]]
 
-#### 具体使用方法参考Redis的[Pub/Sub文档](https://redis.io/topics/pubsub)
+#### 具体使用方法参考Redis的[Pub/Sub文档](http://redisdoc.com/topic/pubsub.html)
 
