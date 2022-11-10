@@ -104,7 +104,12 @@ flushdb命令允许只清除指定数据结构的所有数据, 如需删除所�
 keys命令允许只输出指定数据结构的所有key, 如需输出所有结构的key请不要使用参数
 
 ### slaveof ip port [write2file-name] [write2file-pos] [force]
-slaveof命令允许通过指定write2file(binlog)的文件名称及同步位置来实现增量同步, force参数用于触发强行全量同步(适用于主库write2file被清理无法为从库提供增量同步的场景), 全量同步后pika会自动切换至增量同步
+force参数用于触发强行全量同步(适用于主库write2file被清理无法为从库提供增量同步的场景), 全量同步后pika会自动切换至增量同步
+
+### dbslaveof db[0 ~ 7] filenum offset
+需要与slaveof配合使用。dbslaveof命令允许通过指定write2file(binlog)的文件名称及同步位置来实现增量同步。这种操作分两步：第一步正常slaveof ip port 会与master匹配meta是否一致（db数目及编号是否一致）。此时slave节点binlog同步可能还是异常状态。第二步执行dbslaveof 设置对应db的同步点位。
+
+
 
 ### pkscanrange type key_start key_end [MATCH pattern] [LIMIT limit]
 对指定数据结构进行正向scan, 列出处于区间 [key_start, key_end] 的Key列表(如果type为string_with_value，则列出的是key-value列表) ("", ""] 表示整个区间。
