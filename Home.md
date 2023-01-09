@@ -49,6 +49,7 @@
 - [Pika的kv数据写入txt文本工具](wiki/%e8%bf%81%e7%a7%bbString%e7%b1%bb%e5%9e%8b%e6%95%b0%e6%8d%ae%e5%88%b0txt%e6%96%87%e6%9c%ac)
 - [kv数据txt文本迁移Pika工具](wiki/txt_to_pika工具)
 - [pika exporter监控工具](https://github.com/pourer/pika_exporter)
+- [codis-redis实时同步pika](https://github.com/GetuiLaboratory/codis2pika)
 
 ## Develop
 - [Pika coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
