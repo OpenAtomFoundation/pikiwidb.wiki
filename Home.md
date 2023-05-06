@@ -25,7 +25,6 @@
 - [Pika内存使用](https://github.com/Qihoo360/pika/wiki/Pika-Memory-Usage)
 - [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
 
-
 ##  设计与实现
 - [整体架构](wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
 - [线程模型](wiki/pika-%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B)
@@ -40,7 +39,8 @@
 - [Pika源码学习--pika的PubSub机制](https://www.cnblogs.com/sigma0-/p/12829153.html)
 - [Pika源码学习--pika的命令执行框架](https://www.cnblogs.com/sigma0-/p/12831546.html)
 - [Pika源码学习--pika和rocksdb的对接](https://www.cnblogs.com/sigma0-/p/12831748.html)
-
+- [pika-NoSQL原理概述](https://blog.csdn.net/qq_33339479/article/details/120998035)
+- [pika在codis中的探索](https://blog.csdn.net/qq_33339479/article/details/122754729)
 
 ## 性能
 - [3.2.x性能](https://github.com/Qihoo360/pika/wiki/3.2.x-Performance)
