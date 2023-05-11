@@ -39,6 +39,7 @@
 - [Pika源码学习--pika和rocksdb的对接](https://www.cnblogs.com/sigma0-/p/12831748.html)
 - [pika-NoSQL原理概述](https://blog.csdn.net/qq_33339479/article/details/120998035)
 - [pika在codis中的探索](https://blog.csdn.net/qq_33339479/article/details/122754729)
+- [Pika 笔记](https://alexstocks.github.io/html/pika.html)
 
 ## 性能
 - [3.2.x性能](https://github.com/Qihoo360/pika/wiki/3.2.x-Performance)
