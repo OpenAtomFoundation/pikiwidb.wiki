@@ -85,6 +85,6 @@ A22: 一主 14 从的场景是用户的写入都是晚上定期的灌数据，�
 A23: pika 会定期检查 binlog 文件，如果 binlog 数目超过了 expire-logs-nums 或者过期时间，并且所有的从节点都已经对该 binlog 文件进行过同步，那么 binlog 文件就会被删除。确认过 expire-logs-nums 和过期时间设置正确，可以通过 info 命令查看是否有从节点同步延迟比较大，导致 binlog 无法被删除。
 
 #### Q24:Pika 3.0 进行读写时，blackwidow 只对写加锁，对读不加锁，是否会发生脏读？
-A24: 不会有脏读问题， Pika Blackwidow (最新代码在 src/storage) 进行 Get 操作使用的是 default_read_options_, snapshot 是 nullptr, 所以是调用时刻的隐式快照。更详细解释详见 https://github.com/OpenAtomFoundation/pika/issues/185#issuecomment-1548935380 。
+A24: 不会有脏读问题， Pika Blackwidow (最新代码在 src/storage) 进行 Get 操作使用的是 default_read_options_, snapshot 是 nullptr, 所以是调用时刻的隐式快照。更详细解释详见 [issue 185](https://github.com/OpenAtomFoundation/pika/issues/185#issuecomment-1548935380)。
 
 如果您有其他问题，请联系直接在 github issue 上描述您的问题，我们第一时间回复。加入 QQ 群 294254078，我们会不定期在群里发布更新消息。
