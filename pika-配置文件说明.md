@@ -192,7 +192,7 @@ small-compaction-threshold : 5000
 # 参考文档：http://alexstocks.github.io/html/rocksdb.html
 block-cache: 8388608
 
-# 块缓存是否在 RocksDB 实例之间共享，默认是每个 CF
+# 块缓存是否在 RocksDB 实例之间共享，默认是每个独享
 share-block-cache: no
 
 # arena内存分配中一个内存块的大小；如果为0则自动计算出合适的值
