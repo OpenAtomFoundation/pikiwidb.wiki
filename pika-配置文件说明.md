@@ -1,4 +1,4 @@
-```
+```yaml
 # pika 端口
 port : 9221
 
@@ -23,6 +23,10 @@ db-path : ./db/
 # Pika 底层单个rocksdb单个memtable的大小, 设置越大写入性能越好但会在buffer刷盘时带来更大的IO负载, 请依据使用场景合理配置
 [RocksDb-Tuning-Guide](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide)
 write-buffer-size : 268435456
+
+# 在内存中为 db 中的一个列族建立的写入缓冲区 memtables 的最大数量,默认和最小数量为 2 
+# 如果这个配置超过3，写入的性能会变慢
+max-write-buffer-num: 2
 
 # Pika 的连接超时时间配置, 单位为秒, 当连接无请求时(进入sleep状态)开始从配置时间倒计时, 当倒计时为0时pika将强行
 # 断开该连接, 可以通过合理配置该参数避免可能出现的pika连接数用尽问题, 该参数默认值为60
@@ -184,5 +188,13 @@ max-cache-statistic-keys : 0
 # 如果开启小规模compaction，如果对于key操作次数超过small-compaction-threshold上限，那么对该key进行compaction
 small-compaction-threshold : 5000
 
+# LRU 缓存，多个 RocksDB 可以共享，也可以单独拥有。这个由 share-block-cache 参数决定
+# 参考文档：http://alexstocks.github.io/html/rocksdb.html
+block-cache: 8388608
 
+# 块缓存是否在 RocksDB 实例之间共享，默认是每个 CF
+share-block-cache: no
+
+# arena内存分配中一个内存块的大小；如果为0则自动计算出合适的值
+arena-block-size: 33554432
 ```
