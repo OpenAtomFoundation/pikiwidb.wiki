@@ -23,6 +23,7 @@
 - [Pika内存使用](https://github.com/Qihoo360/pika/wiki/Pika-Memory-Usage)
 - [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
 - [调整 max-write-buffer-size 优化 pika 性能 10 倍的案例](https://opensource.actionsky.com/20220519-mysql/)
+- [Redis 与 Pika scan 性能对比](https://yifei.me/note/575)
 
 ##  设计与实现
 - [整体架构](https://github.com/OpenAtomFoundation/pika/wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
@@ -42,7 +43,6 @@
 - [pika在codis中的探索](https://blog.csdn.net/qq_33339479/article/details/122754729)
 - [Pika 笔记](https://alexstocks.github.io/html/pika.html)
 - [pika 主从同步原理](https://blog.csdn.net/qq_33339479/article/details/123898420)
-- [Redis 与 Pika scan 性能对比](https://yifei.me/note/575)
 
 ## 性能
 - [3.2.x性能](https://github.com/Qihoo360/pika/wiki/3.2.x-Performance)
