@@ -22,6 +22,7 @@
 - [副本一致性使用说明](https://github.com/Qihoo360/pika/wiki/%E5%89%AF%E6%9C%AC%E4%B8%80%E8%87%B4%E6%80%A7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
 - [Pika内存使用](https://github.com/Qihoo360/pika/wiki/Pika-Memory-Usage)
 - [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
+- [调整 max-write-buffer-size 优化 pika 性能 10 倍的案例](https://opensource.actionsky.com/20220519-mysql/)
 
 ##  设计与实现
 - [整体架构](https://github.com/OpenAtomFoundation/pika/wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
