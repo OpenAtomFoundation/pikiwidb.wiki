@@ -114,9 +114,9 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 ## 管理命令（这里仅列出pika兼容的）
 
-|接口|INFO|CONFIG|CLIENT|PING|BGSAVE|SHUTDOWN|SELECT|
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|!|o|!|o|o|o|!|
+|接口|INFO|CONFIG|CLIENT|PING|BGSAVE|SHUTDOWN|SELECT|TYPE|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|状态|!|o|!|o|o|o|!|!|
 
 **备注：**  
 
@@ -126,7 +126,8 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 
 * select：该命令在3.1.0版前无任何效果，自3.1.0版开始与Redis一致;
 
-* ping: 该命令仅支持无参数使用，即使用`PING`，客户端返回`PONG`.
+* ping：该命令仅支持无参数使用，即使用`PING`，客户端返回`PONG`.
+* type：pika不同类型的key **name** 是允许重复的，例如：`string` 类型里有 **key1**，`hash` `list` `set` `zset`类型可以同时存在 **key1**，在使用 `type`命令查询时，只能得到一个，如果要查询同一个 **name** 所有的类型，需要使用 `ptype` 命令查询
 ---
 
 ## 重要说明  
