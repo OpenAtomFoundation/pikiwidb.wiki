@@ -34,7 +34,7 @@
 - [快照式备份](wiki/pika-%E5%BF%AB%E7%85%A7%E5%BC%8F%E5%A4%87%E4%BB%BD%E6%96%B9%E6%A1%88)
 - [锁的应用](https://github.com/Qihoo360/pika/wiki/pika-%E9%94%81%E7%9A%84%E5%BA%94%E7%94%A8)
 - [nemo存储引擎数据格式](wiki/pika-nemo%E5%BC%95%E6%93%8E%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F)
-- [blackwidow存储引擎数据格式](https://github.com/OpenAtomFoundation/pika/wiki/pika-nemo%E5%BC%95%E6%93%8E%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F)
+- [blackwidow存储引擎数据格式](wiki/pika-blackwidow%E5%BC%95%E6%93%8E%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F)
 - [Pika源码学习--pika的通信和线程模型](https://www.cnblogs.com/sigma0-/p/12828226.html)
 - [Pika源码学习--pika的PubSub机制](https://www.cnblogs.com/sigma0-/p/12829153.html)
 - [Pika源码学习--pika的命令执行框架](https://www.cnblogs.com/sigma0-/p/12831546.html)
