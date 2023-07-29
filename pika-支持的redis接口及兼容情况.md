@@ -61,7 +61,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|o|o|o|o|
 |接口|RPOP|RPOPLPUSH|RPUSH|RPUSHX|BLPOP|BRPOP|BRPOPLPUSH|
-|状态|o|o|o|o|x|x|x|
+|状态|o|o|o|o|o|o|x|
 
 ## Sets
 
