@@ -82,8 +82,8 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |状态|o|o|o|o|o|o|o|o|o|o|
 |接口|ZREVRANGE|ZREVRANGEBYSCORE|ZREVRANK|ZSCORE|ZUNIONSTORE|ZINTERSTORE|ZSCAN|ZRANGEBYLEX|ZLEXCOUNT|ZREMRANGEBYLEX|
 |状态|o|o|o|o|o|o|o|o|o|o|
-|接口|zpopmax|zpopmin|||||||||
-|状态|o|o|||||||||
+|接口|ZPOPMAX|ZPOPMIN|ZREVERANGEBYLEX||||||||
+|状态|o|o|o||||||||
 
 * ZADD 的选项 [NX|XX] [CH] [INCR] 暂不支持
 
