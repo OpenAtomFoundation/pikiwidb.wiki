@@ -24,6 +24,7 @@
 - [Pika最佳实践](https://github.com/Qihoo360/pika/wiki/Pika-Best-Practice)
 - [调整 max-write-buffer-size 优化 pika 性能 10 倍的案例](https://opensource.actionsky.com/20220519-mysql/)
 - [Redis 与 Pika scan 性能对比](https://yifei.me/note/575)
+- [Pika 3.5 参数优化手册](https://github.com/OpenAtomFoundation/pika/discussions/1970)
 
 ##  设计与实现
 - [整体架构](https://github.com/OpenAtomFoundation/pika/wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
