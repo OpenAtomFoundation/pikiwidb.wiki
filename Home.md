@@ -3,6 +3,12 @@
 - [FAQ](wiki/FAQ)
 - [社区贡献文档](https://github.com/Qihoo360/pika/wiki/ArticlesFromUsers)
 
+## 发版文档
+-  [What's new in Pika v3.5.1](https://my.oschina.net/dubbogo/blog/10114890)
+-  [What's new in Pika v3.5.0](https://mp.weixin.qq.com/s/NNnmd0RtQ-vx9arW9YBcBA)
+
+
+
 ## 使用与运维
 - [安装使用](https://github.com/OpenAtomFoundation/pika/wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
 - [支持的语言和客户端](https://github.com/OpenAtomFoundation/pika/wiki/%E6%94%AF%E6%8C%81%E7%9A%84%E8%AF%AD%E8%A8%80%E5%92%8C%E5%AE%A2%E6%88%B7%E7%AB%AF)
@@ -25,6 +31,7 @@
 - [调整 max-write-buffer-size 优化 pika 性能 10 倍的案例](https://opensource.actionsky.com/20220519-mysql/)
 - [Redis 与 Pika scan 性能对比](https://yifei.me/note/575)
 - [Pika 3.5 参数优化手册](https://github.com/OpenAtomFoundation/pika/discussions/1970)
+- [喜马拉雅 Redis 与 Pika 缓存使用军规](https://my.oschina.net/dubbogo/blog/10108965)
 
 ##  设计与实现
 - [整体架构](https://github.com/OpenAtomFoundation/pika/wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
