@@ -7,8 +7,6 @@
 -  [What's new in Pika v3.5.1](https://my.oschina.net/dubbogo/blog/10114890)
 -  [What's new in Pika v3.5.0](https://mp.weixin.qq.com/s/NNnmd0RtQ-vx9arW9YBcBA)
 
-
-
 ## 使用与运维
 - [安装使用](https://github.com/OpenAtomFoundation/pika/wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
 - [支持的语言和客户端](https://github.com/OpenAtomFoundation/pika/wiki/%E6%94%AF%E6%8C%81%E7%9A%84%E8%AF%AD%E8%A8%80%E5%92%8C%E5%AE%A2%E6%88%B7%E7%AB%AF)
@@ -51,6 +49,8 @@
 - [pika在codis中的探索](https://blog.csdn.net/qq_33339479/article/details/122754729)
 - [Pika 笔记](https://alexstocks.github.io/html/pika.html)
 - [pika 主从同步原理](https://blog.csdn.net/qq_33339479/article/details/123898420)
+- [Pika 新存储结构 Floyd](https://github.com/OpenAtomFoundation/pika/discussions/2052)
+- [floyd 存储方案](https://github.com/OpenAtomFoundation/pika/discussions/2074)
 
 ## 性能
 - [3.2.x性能](https://github.com/Qihoo360/pika/wiki/3.2.x-Performance)
