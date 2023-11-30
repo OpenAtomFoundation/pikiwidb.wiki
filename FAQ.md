@@ -87,4 +87,4 @@ A23: pika 会定期检查 binlog 文件，如果 binlog 数目超过了 expire-l
 #### Q24:Pika 3.0 进行读写时，blackwidow 只对写加锁，对读不加锁，是否会发生脏读？
 A24: 不会有脏读问题， Pika Blackwidow (最新代码在 src/storage) 进行 Get 操作使用的是 default_read_options_, snapshot 是 nullptr, 所以是调用时刻的隐式快照。更详细解释详见 [issue 185](https://github.com/OpenAtomFoundation/pika/issues/185#issuecomment-1548935380)。
 
-如果您有其他问题，请联系直接在 github issue 上描述您的问题，我们第一时间回复。加入 QQ 群 294254078，我们会不定期在群里发布更新消息。
+如果您有其他问题，请联系直接在 github issue 上描述您的问题，我们第一时间回复。
