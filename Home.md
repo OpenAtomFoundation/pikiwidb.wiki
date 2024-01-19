@@ -54,6 +54,7 @@
 - [pika 主从同步原理](https://blog.csdn.net/qq_33339479/article/details/123898420)
 - [Pika 新存储结构 Floyd](https://github.com/OpenAtomFoundation/pika/discussions/2052)
 - [floyd 存储方案](https://github.com/OpenAtomFoundation/pika/discussions/2074)
+- [pika 简单分析](https://wanghenshui.github.io/2019/02/02/pika-walkthrough1.html)
 
 ## 性能
 - [3.2.x性能](https://github.com/Qihoo360/pika/wiki/3.2.x-Performance)
