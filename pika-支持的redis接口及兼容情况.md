@@ -115,6 +115,16 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |状态|o|o|o|o|o|o|
 
+## ACL
+|接口|ACL CAT|ACL DELUSER|ACL DRYRUN|ACL GENPASS|ACL GETUSER|ACL LIST|ACL LOAD|ACL LOG|ACL SAVE|ACL SETUSER|ACL USERS|ACL HELP|ACL WHOAMI|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|状态|o|o|o|o|o|o|o|o|o|o|o|o|o|
+
+## Stream
+|接口|XADD|XDEL|XRANGE|XREVRANGE|XREAD|XLEN|XINFO|XTRIM|XACK|XGROUP DESTROY|XGROUP HELP|XCLAIM|XAUTOCLAIM|XREADGROUP|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|状态|o|o|o|o|o|o|o|o|o|o|o|o|o|o|
+
 **备注：**
 
 * 暂不支持keyspace notifications
