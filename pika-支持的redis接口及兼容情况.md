@@ -123,11 +123,10 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 ## Stream
 |接口|XADD|XDEL|XRANGE|XREVRANGE|XREAD|XLEN|XINFO|XTRIM|XACK|XGROUP DESTROY|XGROUP HELP|XCLAIM|XAUTOCLAIM|XREADGROUP|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|o|o|o|o|o|o|o|o|o|o|o|o|o|o|
+|状态|o|o|o|o|o|o|o|o|o|x|x|x|x|x|
 
 **备注：**
-
-* 暂不支持keyspace notifications
+* xread ：暂不支持阻塞等待的方式（类似于blpop）
 
 ## 管理命令（这里仅列出pika兼容的）
 
@@ -136,7 +135,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |状态|!|o|!|o|o|o|!|!|o|
 
 **备注：**  
-
+* 暂不支持keyspace notifications
 * info：info支持全部输出，也支持匹配形式的输出，例如可以通过info stats查看状态信息，需要注意的是key space与redis不同，pika对于key space的展示选择了分类型展示而非redis的分库展示（因为pika没有库），pika对于key space的统计是被动的，需要手动触发，然后pika会在后台进行统计，pika的key space统计是精确的。触发方式为执行：keyspace命令即可，然后pika会在后台统计，此时可以使用：keyspace readonly命令来进行查看，readonly参数可以避免反复进行统计，如果当前数据为0，则证明还在统计中；
 info commandstats可以查询到各个命令的调用次数和统计用时以及平均用时，和redis不同的是我们统计耗时的时间单位是毫秒  
 
