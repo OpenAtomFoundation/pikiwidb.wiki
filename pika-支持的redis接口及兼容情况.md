@@ -118,7 +118,7 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 ## ACL
 |接口|ACL CAT|ACL DELUSER|ACL DRYRUN|ACL GENPASS|ACL GETUSER|ACL LIST|ACL LOAD|ACL LOG|ACL SAVE|ACL SETUSER|ACL USERS|ACL HELP|ACL WHOAMI|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|状态|o|o|o|o|o|o|o|o|o|o|o|o|o|
+|状态|o|o|o|o|o|o|o|o|o|!|o|o|o|
 
 ## Stream
 |接口|XADD|XDEL|XRANGE|XREVRANGE|XREAD|XLEN|XINFO|XTRIM|XACK|XGROUP DESTROY|XGROUP HELP|XCLAIM|XAUTOCLAIM|XREADGROUP|
