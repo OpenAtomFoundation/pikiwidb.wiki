@@ -121,9 +121,8 @@ pika支持redis五种类型（分别为string、hash、list、set、zset）的�
 |状态|o|o|o|o|o|o|o|o|o|!|o|o|o|
 
 **备注：**
-在redis里, config set和config get是两个命令,commandId是两个,但是在pika里, 是一个命令 用参数做了区分, commandId是一样的. 在命令分类里, 假如redis把 config set归为 @write, config get 归为 @read, pika里是做不到的
+redis中部分命令是有子命令的, 这些命令在pika中是一个命令, 在ACL划分权限时, 可能无法做到完全兼容redis.
 
-**备注：**
 ## Stream
 |接口|XADD|XDEL|XRANGE|XREVRANGE|XREAD|XLEN|XINFO|XTRIM|XACK|XGROUP DESTROY|XGROUP HELP|XCLAIM|XAUTOCLAIM|XREADGROUP|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
