@@ -34,6 +34,7 @@
 - [如何实现 3.3.6 升级到 3.5.x](https://github.com/OpenAtomFoundation/pika/discussions/1983)
 - [Docker 搭建 Pika 分片多主集群（Docker & Codis & Pika& Replication & Sharding）](https://blog.csdn.net/lizongti/article/details/100020551)
 - [v3.3.6 版本如何升级 v3.5.3](https://github.com/OpenAtomFoundation/pika/discussions/2551)
+- [磁盘被打满后如何让 Pika 恢复服务](https://github.com/OpenAtomFoundation/pika/issues/2520)
 
 ##  设计与实现
 - [整体架构](https://github.com/OpenAtomFoundation/pika/wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
