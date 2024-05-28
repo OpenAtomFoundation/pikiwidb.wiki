@@ -4,6 +4,7 @@
 - [社区贡献文档](https://github.com/Qihoo360/pika/wiki/ArticlesFromUsers)
 
 ## 发版文档
+-  [What's new in Pika v3.5.4](https://mp.weixin.qq.com/s/_l0ojZKFXanRN4rG7ihZFQ)
 -  [What's new in Pika v3.5.3](https://mp.weixin.qq.com/s/XrkM4Qf0w3hANwmdkPR7bg)
 -  [What's new in Pika v3.5.2](https://my.oschina.net/dubbogo/blog/10315913)
 -  [What's new in Pika v3.5.1](https://my.oschina.net/dubbogo/blog/10114890)
