@@ -60,7 +60,10 @@
 - [Pika 新存储结构 Floyd](https://github.com/OpenAtomFoundation/pika/discussions/2052)
 - [floyd 存储方案](https://github.com/OpenAtomFoundation/pika/discussions/2074)
 - [pika 简单分析](https://wanghenshui.github.io/2019/02/02/pika-walkthrough1.html)
+- [Pika 主从数据同步状态指标 “repl_connect_status” 简介](https://mp.weixin.qq.com/s/g7ppD8PdAGBy3BTBoVi2cg)
 - [万字长文详解降本增效利器 PikiwiDB(Pika) 混合存储原理](https://mp.weixin.qq.com/s/g4M5EH-KnFpkd0PQ1s49pw)
+- [PikiwiDB (Pika) 混合存储之批量查询](https://mp.weixin.qq.com/s/KFLPruSdB66TMRxUfR9PbQ)
+- [PikiwiDB (Pika) 3.5 最佳实践](https://mp.weixin.qq.com/s/7dN77JTeHPPDPX9FPrV6_g)
 
 ## 性能
 - [3.2.x性能](https://github.com/Qihoo360/pika/wiki/3.2.x-Performance)
