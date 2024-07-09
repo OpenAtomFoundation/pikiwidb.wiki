@@ -4,6 +4,7 @@
 - [社区贡献文档](https://github.com/Qihoo360/pika/wiki/ArticlesFromUsers)
 
 ## 发版文档
+-  [What's new in PikiwiDB(Pika) v4.0.0](https://mp.weixin.qq.com/s/jFkpR98bk0nvUY_o8SkYOA)
 -  [What's new in Pika v3.5.4](https://mp.weixin.qq.com/s/_l0ojZKFXanRN4rG7ihZFQ)
 -  [What's new in Pika v3.5.3](https://mp.weixin.qq.com/s/XrkM4Qf0w3hANwmdkPR7bg)
 -  [What's new in Pika v3.5.2](https://my.oschina.net/dubbogo/blog/10315913)
@@ -38,6 +39,7 @@
 - [v3.3.6 版本如何升级 v3.5.3](https://github.com/OpenAtomFoundation/pika/discussions/2551)
 - [磁盘被打满后如何让 Pika 恢复服务](https://github.com/OpenAtomFoundation/pika/issues/2520)
 - [Pika 主从数据同步状态指标 “repl_connect_status” 简介](https://mp.weixin.qq.com/s/g7ppD8PdAGBy3BTBoVi2cg)
+- [PikiwiDB(Pika) 3.5 最佳实践](https://mp.weixin.qq.com/s/7dN77JTeHPPDPX9FPrV6_g)
 
 ##  设计与实现
 - [整体架构](https://github.com/OpenAtomFoundation/pika/wiki/%E6%95%B4%E4%BD%93%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84)
