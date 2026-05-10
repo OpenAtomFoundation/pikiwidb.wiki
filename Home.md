@@ -5,6 +5,7 @@
 
 ## 发版文档
 -  [What's new in PikiwiDB v4.0.0](https://mp.weixin.qq.com/s/jFkpR98bk0nvUY_o8SkYOA)
+-  [What's new in PikiwiDB v3.5.5](https://mp.weixin.qq.com/s/UUiIPWy8JUAg4G1RkKyBBA)
 -  [What's new in PikiwiDB v3.5.4](https://mp.weixin.qq.com/s/_l0ojZKFXanRN4rG7ihZFQ)
 -  [What's new in PikiwiDB v3.5.3](https://mp.weixin.qq.com/s/XrkM4Qf0w3hANwmdkPR7bg)
 -  [What's new in PikiwiDB v3.5.2](https://my.oschina.net/dubbogo/blog/10315913)
