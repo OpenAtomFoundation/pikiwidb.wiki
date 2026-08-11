@@ -2,6 +2,7 @@
 - [PikiwiDB 介绍](wiki/pika-%E4%BB%8B%E7%BB%8D)
 - [FAQ](wiki/FAQ)
 - [社区贡献文档](https://github.com/Qihoo360/pika/wiki/ArticlesFromUsers)
+- [社区贡献文档2](https://github.com/Qihoo360/pika/wiki/ArticlesFromUsers)
 
 ## 发版文档
 -  [What's new in PikiwiDB v4.0.0](https://mp.weixin.qq.com/s/jFkpR98bk0nvUY_o8SkYOA)
