@@ -59,8 +59,5 @@
 - [PikiwiDB coding style](https://github.com/Qihoo360/pika/wiki/cpp---coding-style)
 - [PikiwiDB 代码梳理](https://github.com/OpenAtomFoundation/pika/wiki/Pika%E4%BB%A3%E7%A0%81%E6%A2%B3%E7%90%86)
 
-## 博客
-- [陈宗志](http://baotiao.github.io/page2/)
-- [宋昭](http://kernelmaker.github.io/)
-- [吴显坚](https://axlgrep.github.io/)
+
 
